@@ -1,256 +1,327 @@
 <!DOCTYPE html>
-<html lang="tr" class="home-page">
+<html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Furkan İzgi | Sertifikalar</title>
-    <link rel="stylesheet" href="css/home.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/2821/2821739.png">
-    <style>
-        .certs-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 1rem;
-        }
-        .cert-stats {
-            grid-template-columns: repeat(2, 1fr);
-            margin-bottom: 1.5rem;
-        }
-        .cert-card {
-            display: grid;
-            grid-template-rows: auto 1fr;
-            border-radius: 1.25rem;
-            background: var(--med-surface);
-            overflow: hidden;
-            transition: transform 220ms, box-shadow 220ms;
-            min-width: 0;
-        }
-        .cert-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 18px 40px rgba(0,0,0,0.3);
-        }
-        .cert-img {
-            aspect-ratio: 4/3;
-            background: #f7f4ed;
-            display: grid;
-            place-items: center;
-            overflow: hidden;
-        }
-        .cert-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            transition: transform 300ms;
-        }
-        .cert-card:hover .cert-img img {
-            transform: scale(1.03);
-        }
-        .cert-info {
-            padding: 1rem 1.1rem 1.2rem;
-            display: grid;
-            align-content: start;
-            gap: 0.35rem;
-        }
-        .cert-info .cert-meta {
-            font-family: var(--med-mono);
-            font-size: 0.72rem;
-            color: var(--med-sea);
-            font-weight: 600;
-        }
-        .cert-info h3 {
-            margin: 0;
-            font-family: var(--med-serif);
-            font-size: clamp(1.05rem, 2.4vw, 1.2rem);
-            font-weight: 400;
-            line-height: 1.1;
-            color: var(--med-ink);
-            overflow-wrap: anywhere;
-        }
-        .cert-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            margin-top: 0.3rem;
-            font-size: 0.76rem;
-            font-weight: 800;
-            color: var(--med-terra);
-        }
-        .cert-link i { transition: transform 160ms; }
-        .cert-link:hover i { transform: translateX(4px); }
-
-        @media (max-width: 980px) {
-            .certs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        }
-        @media (max-width: 680px) {
-            .cert-stats { grid-template-columns: 1fr; }
-            .certs-grid { grid-template-columns: 1fr; }
-            .cert-info { padding: 0.9rem 1rem 1rem; }
-            .cert-info h3 { font-size: 1.15rem; }
-            .cert-info .cert-meta,
-            .cert-link { font-size: 0.7rem; }
-        }
-        @media (max-width: 420px) {
-            .cert-img { aspect-ratio: 16 / 11; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Furkan İzgi — Sertifikalar</title>
+  <meta name="description" content="Furkan İzgi — C, C++, Python, Git, MATLAB/Simulink, TÜBİTAK SAGE ve TEKNOFEST dahil 16 eğitim ve başarı sertifikası.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/site.css">
 </head>
-<body class="home-page">
-    <header class="site-header">
-        <a href="index.html" class="brand" aria-label="Furkan İzgi">
-            <strong>Furkan İzgi</strong>
+<body data-page="certs">
+  <a href="#main" class="skip-link" data-i18n="skip.main">İçeriğe geç</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="ic-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+      <symbol id="ic-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="ic-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+      <symbol id="ic-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="ic-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="Furkan İzgi">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="32" height="32"><rect width="64" height="64" rx="15" fill="#DC9249"/><path d="M10 38h10l6-18 12 24 6-14h10" fill="none" stroke="#14100C" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="brand-name">Furkan İzgi</span>
+      </a>
+
+      <nav class="nav-capsule" aria-label="Ana menü">
+        <a href="index.html" data-i18n="nav.overview">Genel</a>
+        <a href="index.html#experience" data-i18n="nav.experience">Deneyim</a>
+        <a href="index.html#projects" data-i18n="nav.projects">Projeler</a>
+        <a href="certificates.html" class="active" data-i18n="nav.certs">Sertifikalar</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Dil seçimi">
+          <button type="button" class="lang-btn active" data-lang="tr" aria-pressed="true">TR</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a href="index.html#contact" class="nav-cta" data-i18n="nav.contact">İletişim</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" data-i18n-aria="nav.menu" aria-label="Menüyü aç">
+          <svg class="icon"><use href="#ic-menu"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobil menü">
+      <a href="index.html" data-i18n="nav.overview">Genel</a>
+      <a href="index.html#experience" data-i18n="nav.experience">Deneyim</a>
+      <a href="index.html#projects" data-i18n="nav.projects">Projeler</a>
+      <a href="certificates.html" class="active" data-i18n="nav.certs">Sertifikalar</a>
+      <a href="index.html#contact" data-i18n="nav.contact">İletişim</a>
+    </nav>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="section" style="padding-top:2.2rem" aria-labelledby="certs-heading">
+      <div style="margin-bottom:1.1rem">
+        <a href="index.html" class="text-link">
+          <svg class="icon icon-sm"><use href="#ic-arrow-left"/></svg>
+          <span data-i18n="certs.backHome">Ana Sayfa</span>
         </a>
-        <nav class="nav-links" aria-label="Menu">
-            <a href="index.html#experience" data-i18n="nav.exp">Deneyim</a>
-            <a href="index.html#ats" data-i18n="nav.ats">Teknik Özet</a>
-            <a href="index.html#projects" data-i18n="nav.projects">Projeler</a>
-            <a href="certificates.html" data-i18n="nav.certs">Sertifikalar</a>
-            <a href="index.html#contact" data-i18n="nav.contact">İletişim</a>
-        </nav>
-        <div id="lang-switcher" class="lang-switcher" aria-label="Language"></div>
-    </header>
+      </div>
 
-    <main id="top" class="shell">
+      <div class="section-bar">
+        <div>
+          <h1 id="certs-heading" class="section-title"><span data-i18n="certs.titlePrefix">Sertifika</span> <span class="serif-it" data-i18n="certs.titleItalic">Arşivi</span></h1>
+          <p class="section-desc" data-i18n="certs.desc">Gömülü yazılım, C/C++, Python, MATLAB/Simulink, siber güvenlik ve yarışma katılım belgeleri. Büyütmek için belgeye tıklayın.</p>
+          <div class="certs-header-meta">
+            <span class="chip chip-amber mono" data-i18n="certs.statCount">16 toplam sertifika</span>
+            <span class="chip mono" data-i18n="certs.statOrgs">8+ kurum</span>
+          </div>
+        </div>
 
-        <section class="cv-section" aria-labelledby="certs-title">
-            <header class="section-head">
-                <span class="kicker" data-i18n="certs.kicker">Sertifika Arşivi</span>
-                <h2 id="certs-title" data-i18n="certs.title">Sertifikalar</h2>
-                <p data-i18n="certs.lead">Gömülü yazılım, C/C++, Python, MATLAB/Simulink ve teknik gelişim sürecimi destekleyen eğitim ve katılım belgeleri.</p>
-            </header>
+        <div class="filter-group" role="group" aria-label="Sertifika filtresi">
+          <button type="button" class="filter-pill active" data-cert-filter="all" aria-pressed="true" data-i18n="certs.filterAll">Tümü</button>
+          <button type="button" class="filter-pill" data-cert-filter="sw" aria-pressed="false" data-i18n="certs.filterSw">Yazılım</button>
+          <button type="button" class="filter-pill" data-cert-filter="sim" aria-pressed="false" data-i18n="certs.filterSim">Simülasyon &amp; Araç</button>
+          <button type="button" class="filter-pill" data-cert-filter="ach" aria-pressed="false" data-i18n="certs.filterAch">Başarı &amp; Kurumsal</button>
+        </div>
+      </div>
 
-            <section class="impact-grid cert-stats">
-                <div class="impact-card"><strong>16</strong><span data-i18n="certs.count">toplam sertifika</span></div>
-                <div class="impact-card"><strong>8+</strong><span data-i18n="certs.orgs">kurum</span></div>
-            </section>
-
-            <div class="certs-grid">
-                <article class="cert-card">
-                    <div class="cert-img"><img src="assets/cert-1-2024.png" alt="C Programlama Dili" loading="eager"></div>
-                    <div class="cert-info">
-                        <span class="cert-meta">BTK Akademi • 2024</span>
-                        <h3>C Programlama Dili</h3>
-                        <a href="https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=zXztayjdyl" class="cert-link" target="_blank" rel="noopener noreferrer"><span data-i18n="certs.verify">Doğrula</span><i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </article>
-                <article class="cert-card">
-                    <div class="cert-img"><img src="assets/cert-2-2022.png" alt="Git ve GitHub" loading="lazy"></div>
-                    <div class="cert-info">
-                        <span class="cert-meta">BTK Akademi • 2022</span>
-                        <h3>Versiyon Kontrolleri: Git ve GitHub</h3>
-                        <a href="https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=gK2ho6pKaA" class="cert-link" target="_blank" rel="noopener noreferrer"><span data-i18n="certs.verify">Doğrula</span><i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </article>
-                <article class="cert-card">
-                    <div class="cert-img"><img src="assets/cert-3-2024.png" alt="C# Programlama" loading="lazy"></div>
-                    <div class="cert-info">
-                        <span class="cert-meta">BTK Akademi • 2024</span>
-                        <h3>C# Programlama</h3>
-                        <a href="https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=yjahJYljDM" class="cert-link" target="_blank" rel="noopener noreferrer"><span data-i18n="certs.verify">Doğrula</span><i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </article>
-                <article class="cert-card">
-                    <div class="cert-img"><img src="assets/cert-4-2022.png" alt="Python Programlama" loading="lazy"></div>
-                    <div class="cert-info">
-                        <span class="cert-meta">BTK Akademi • 2022</span>
-                        <h3>Sıfırdan İleri Seviye Python Programlama</h3>
-                        <a href="https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=zXztanKALn" class="cert-link" target="_blank" rel="noopener noreferrer"><span data-i18n="certs.verify">Doğrula</span><i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </article>
-                <article class="cert-card">
-                    <div class="cert-img"><img src="assets/cert-5-2024.png" alt="MATLAB Onramp" loading="lazy"></div>
-                    <div class="cert-info">
-                        <span class="cert-meta">MATLAB Coding • 2024</span>
-                        <h3>MATLAB Onramp</h3>
-                    </div>
-                </article>
-                <article class="cert-card">
-                    <div class="cert-img"><img src="assets/cert-6-2024.png" alt="Simulink Onramp" loading="lazy"></div>
-                    <div class="cert-info">
-                        <span class="cert-meta">MATLAB Coding • 2024</span>
-                        <h3>Simulink Onramp</h3>
-                        <a href="https://matlabacademy.mathworks.com/progress/share/report.html?id=a8566a6f-fb3e-4bbb-b2e3-bd2ad80b9004" class="cert-link" target="_blank" rel="noopener noreferrer"><span data-i18n="certs.verify">Doğrula</span><i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </article>
-                <article class="cert-card">
-                    <div class="cert-img"><img src="assets/cert-7-2023.jpg" alt="TÜBİTAK SAGE Staj" loading="lazy"></div>
-                    <div class="cert-info">
-                        <span class="cert-meta">TÜBİTAK SAGE • 2023–2024</span>
-                        <h3>TÜBİTAK SAGE Uzun Dönem Staj</h3>
-                    </div>
-                </article>
-                <article class="cert-card">
-                    <div class="cert-img"><img src="assets/cert-8-2023.png" alt="Visual C++" loading="lazy"></div>
-                    <div class="cert-info">
-                        <span class="cert-meta">Udemy • 2023</span>
-                        <h3>Visual C++ Programming</h3>
-                        <a href="https://ude.my/UC-be694a29-755a-4806-ad25-6a90cb6b0ab2" class="cert-link" target="_blank" rel="noopener noreferrer"><span data-i18n="certs.verify">Doğrula</span><i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </article>
-                <article class="cert-card">
-                    <div class="cert-img"><img src="assets/cert-9-2023.png" alt="C Programlama Dersleri" loading="lazy"></div>
-                    <div class="cert-info">
-                        <span class="cert-meta">Udemy • 2023</span>
-                        <h3>C Programlama Dersleri</h3>
-                        <a href="https://ude.my/UC-f49446bb-1a44-434c-90c7-73a6f412b188" class="cert-link" target="_blank" rel="noopener noreferrer"><span data-i18n="certs.verify">Doğrula</span><i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </article>
-                <article class="cert-card">
-                    <div class="cert-img"><img src="assets/cert-10-2023.png" alt="C++ Temelleri" loading="lazy"></div>
-                    <div class="cert-info">
-                        <span class="cert-meta">Udemy • 2023</span>
-                        <h3>C++ Temelleri</h3>
-                        <a href="https://ude.my/UC-2a429532-79cb-4282-9e57-6392e582e631" class="cert-link" target="_blank" rel="noopener noreferrer"><span data-i18n="certs.verify">Doğrula</span><i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </article>
-                <article class="cert-card">
-                    <div class="cert-img"><img src="assets/cert-11-2022.png" alt="TEKNOFEST" loading="lazy"></div>
-                    <div class="cert-info">
-                        <span class="cert-meta">TEKNOFEST • 2022</span>
-                        <h3>TEKNOFEST Efficiency Challenge – Finalist</h3>
-                    </div>
-                </article>
-                <article class="cert-card">
-                    <div class="cert-img"><img src="assets/cert-12-2022.png" alt="Atılım Araştırma Günleri" loading="lazy"></div>
-                    <div class="cert-info">
-                        <span class="cert-meta">Atılım Üniversitesi • 2022</span>
-                        <h3>Atılım Araştırma Günleri</h3>
-                    </div>
-                </article>
-                <article class="cert-card">
-                    <div class="cert-img"><img src="assets/cert-13-2024.png" alt="IBM CyberStart" loading="lazy"></div>
-                    <div class="cert-info">
-                        <span class="cert-meta">IBM SkillsBuild • 2024</span>
-                        <h3>IBM & Kodluyoruz: CyberStart</h3>
-                        <a href="https://verified.sertifier.com/tr/verify/95092955716289" class="cert-link" target="_blank" rel="noopener noreferrer"><span data-i18n="certs.verify">Doğrula</span><i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </article>
-                <article class="cert-card">
-                    <div class="cert-img"><img src="assets/cert-14-2022.png" alt="Aselsan" loading="lazy"></div>
-                    <div class="cert-info">
-                        <span class="cert-meta">Aselsan • 2022</span>
-                        <h3>Aselsan İş Hayatı 101</h3>
-                    </div>
-                </article>
-                <article class="cert-card">
-                    <div class="cert-img"><img src="assets/cert-15-2019.png" alt="Python 101" loading="lazy"></div>
-                    <div class="cert-info">
-                        <span class="cert-meta">Siber Güvenlik Kümelenmesi • 2019</span>
-                        <h3>Python 101</h3>
-                    </div>
-                </article>
-                <article class="cert-card">
-                    <div class="cert-img"><img src="assets/cert-16-2018.png" alt="TÜBİTAK Bilim Fuarları" loading="lazy"></div>
-                    <div class="cert-info">
-                        <span class="cert-meta">TÜBİTAK • 2018</span>
-                        <h3>TÜBİTAK Bilim Fuarları</h3>
-                    </div>
-                </article>
+      <div class="certs-grid">
+        <article class="cert-card" data-cert-cat="sw">
+          <button type="button" class="cert-thumb-btn" aria-label="C Programlama Dili sertifikasını büyüt"><img src="assets/cert-1-2024.webp" width="1200" height="848" alt="BTK Akademi C Programlama Dili sertifikası" loading="eager"></button>
+          <div class="cert-body">
+            <span class="cert-org">BTK Akademi · 2024</span>
+            <h2 class="cert-name">C Programlama Dili</h2>
+            <div class="cert-foot">
+              <button type="button" class="text-link" data-cert-zoom style="background:none;border:0;padding:0" data-i18n="certs.zoom">Büyüt</button>
+              <a href="https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=zXztayjdyl" class="text-link text-link-amber cert-verify" target="_blank" rel="noopener noreferrer"><span data-i18n="certs.verify">Doğrula</span><svg class="icon icon-sm"><use href="#ic-arrow-up-right"/></svg></a>
             </div>
-        </section>
+          </div>
+        </article>
 
-    </main>
+        <article class="cert-card" data-cert-cat="sim">
+          <button type="button" class="cert-thumb-btn" aria-label="Git ve GitHub sertifikasını büyüt"><img src="assets/cert-2-2022.webp" width="1200" height="848" alt="BTK Akademi Versiyon Kontrolleri: Git ve GitHub sertifikası" loading="eager"></button>
+          <div class="cert-body">
+            <span class="cert-org">BTK Akademi · 2022</span>
+            <h2 class="cert-name">Versiyon Kontrolleri: Git ve GitHub</h2>
+            <div class="cert-foot">
+              <button type="button" class="text-link" data-cert-zoom style="background:none;border:0;padding:0" data-i18n="certs.zoom">Büyüt</button>
+              <a href="https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=gK2ho6pKaA" class="text-link text-link-amber cert-verify" target="_blank" rel="noopener noreferrer"><span data-i18n="certs.verify">Doğrula</span><svg class="icon icon-sm"><use href="#ic-arrow-up-right"/></svg></a>
+            </div>
+          </div>
+        </article>
 
-    <script src="js/i18n.js"></script>
+        <article class="cert-card" data-cert-cat="sw">
+          <button type="button" class="cert-thumb-btn" aria-label="C# Programlama sertifikasını büyüt"><img src="assets/cert-3-2024.webp" width="1200" height="848" alt="BTK Akademi C# Programlama sertifikası" loading="eager"></button>
+          <div class="cert-body">
+            <span class="cert-org">BTK Akademi · 2024</span>
+            <h2 class="cert-name">C# Programlama</h2>
+            <div class="cert-foot">
+              <button type="button" class="text-link" data-cert-zoom style="background:none;border:0;padding:0" data-i18n="certs.zoom">Büyüt</button>
+              <a href="https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=yjahJYljDM" class="text-link text-link-amber cert-verify" target="_blank" rel="noopener noreferrer"><span data-i18n="certs.verify">Doğrula</span><svg class="icon icon-sm"><use href="#ic-arrow-up-right"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="cert-card" data-cert-cat="sw">
+          <button type="button" class="cert-thumb-btn" aria-label="Python Programlama sertifikasını büyüt"><img src="assets/cert-4-2022.webp" width="1200" height="848" alt="BTK Akademi Sıfırdan İleri Seviye Python Programlama sertifikası" loading="lazy"></button>
+          <div class="cert-body">
+            <span class="cert-org">BTK Akademi · 2022</span>
+            <h2 class="cert-name">Sıfırdan İleri Seviye Python Programlama</h2>
+            <div class="cert-foot">
+              <button type="button" class="text-link" data-cert-zoom style="background:none;border:0;padding:0" data-i18n="certs.zoom">Büyüt</button>
+              <a href="https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=zXztanKALn" class="text-link text-link-amber cert-verify" target="_blank" rel="noopener noreferrer"><span data-i18n="certs.verify">Doğrula</span><svg class="icon icon-sm"><use href="#ic-arrow-up-right"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="cert-card" data-cert-cat="sim">
+          <button type="button" class="cert-thumb-btn" aria-label="MATLAB Onramp sertifikasını büyüt"><img src="assets/cert-5-2024.webp" width="1200" height="848" alt="MathWorks MATLAB Onramp sertifikası" loading="lazy"></button>
+          <div class="cert-body">
+            <span class="cert-org">MathWorks · 2024</span>
+            <h2 class="cert-name">MATLAB Onramp</h2>
+            <div class="cert-foot">
+              <button type="button" class="text-link" data-cert-zoom style="background:none;border:0;padding:0" data-i18n="certs.zoom">Büyüt</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="cert-card" data-cert-cat="sim">
+          <button type="button" class="cert-thumb-btn" aria-label="Simulink Onramp sertifikasını büyüt"><img src="assets/cert-6-2024.webp" width="1200" height="848" alt="MathWorks Simulink Onramp sertifikası" loading="lazy"></button>
+          <div class="cert-body">
+            <span class="cert-org">MathWorks · 2024</span>
+            <h2 class="cert-name">Simulink Onramp</h2>
+            <div class="cert-foot">
+              <button type="button" class="text-link" data-cert-zoom style="background:none;border:0;padding:0" data-i18n="certs.zoom">Büyüt</button>
+              <a href="https://matlabacademy.mathworks.com/progress/share/report.html?id=a8566a6f-fb3e-4bbb-b2e3-bd2ad80b9004" class="text-link text-link-amber cert-verify" target="_blank" rel="noopener noreferrer"><span data-i18n="certs.verify">Doğrula</span><svg class="icon icon-sm"><use href="#ic-arrow-up-right"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="cert-card" data-cert-cat="ach">
+          <button type="button" class="cert-thumb-btn" aria-label="TÜBİTAK SAGE Staj sertifikasını büyüt"><img src="assets/cert-7-2023.webp" width="800" height="566" alt="TÜBİTAK SAGE Uzun Dönem Staj Başarı Sertifikası" loading="lazy"></button>
+          <div class="cert-body">
+            <span class="cert-org">TÜBİTAK SAGE · 2023–2024</span>
+            <h2 class="cert-name">TÜBİTAK SAGE Uzun Dönem Staj</h2>
+            <div class="cert-foot">
+              <button type="button" class="text-link" data-cert-zoom style="background:none;border:0;padding:0" data-i18n="certs.zoom">Büyüt</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="cert-card" data-cert-cat="sw">
+          <button type="button" class="cert-thumb-btn" aria-label="Visual C++ Programming sertifikasını büyüt"><img src="assets/cert-8-2023.webp" width="1200" height="892" alt="Udemy Visual C++ Programming sertifikası" loading="lazy"></button>
+          <div class="cert-body">
+            <span class="cert-org">Udemy · 2023</span>
+            <h2 class="cert-name">Visual C++ Programming</h2>
+            <div class="cert-foot">
+              <button type="button" class="text-link" data-cert-zoom style="background:none;border:0;padding:0" data-i18n="certs.zoom">Büyüt</button>
+              <a href="https://ude.my/UC-be694a29-755a-4806-ad25-6a90cb6b0ab2" class="text-link text-link-amber cert-verify" target="_blank" rel="noopener noreferrer"><span data-i18n="certs.verify">Doğrula</span><svg class="icon icon-sm"><use href="#ic-arrow-up-right"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="cert-card" data-cert-cat="sw">
+          <button type="button" class="cert-thumb-btn" aria-label="C Programlama Dersleri sertifikasını büyüt"><img src="assets/cert-9-2023.webp" width="1200" height="892" alt="Udemy C Programlama Dersleri sertifikası" loading="lazy"></button>
+          <div class="cert-body">
+            <span class="cert-org">Udemy · 2023</span>
+            <h2 class="cert-name">C Programlama Dersleri</h2>
+            <div class="cert-foot">
+              <button type="button" class="text-link" data-cert-zoom style="background:none;border:0;padding:0" data-i18n="certs.zoom">Büyüt</button>
+              <a href="https://ude.my/UC-f49446bb-1a44-434c-90c7-73a6f412b188" class="text-link text-link-amber cert-verify" target="_blank" rel="noopener noreferrer"><span data-i18n="certs.verify">Doğrula</span><svg class="icon icon-sm"><use href="#ic-arrow-up-right"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="cert-card" data-cert-cat="sw">
+          <button type="button" class="cert-thumb-btn" aria-label="C++ Temelleri sertifikasını büyüt"><img src="assets/cert-10-2023.webp" width="1200" height="892" alt="Udemy C++ Temelleri sertifikası" loading="lazy"></button>
+          <div class="cert-body">
+            <span class="cert-org">Udemy · 2023</span>
+            <h2 class="cert-name">C++ Temelleri</h2>
+            <div class="cert-foot">
+              <button type="button" class="text-link" data-cert-zoom style="background:none;border:0;padding:0" data-i18n="certs.zoom">Büyüt</button>
+              <a href="https://ude.my/UC-2a429532-79cb-4282-9e57-6392e582e631" class="text-link text-link-amber cert-verify" target="_blank" rel="noopener noreferrer"><span data-i18n="certs.verify">Doğrula</span><svg class="icon icon-sm"><use href="#ic-arrow-up-right"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="cert-card" data-cert-cat="ach">
+          <button type="button" class="cert-thumb-btn" aria-label="TEKNOFEST finalist belgesini büyüt"><img src="assets/cert-11-2022.webp" width="1200" height="848" alt="TEKNOFEST Efficiency Challenge Finalist katılım belgesi" loading="lazy"></button>
+          <div class="cert-body">
+            <span class="cert-org">TEKNOFEST · 2022</span>
+            <h2 class="cert-name">TEKNOFEST Efficiency Challenge – Finalist</h2>
+            <div class="cert-foot">
+              <button type="button" class="text-link" data-cert-zoom style="background:none;border:0;padding:0" data-i18n="certs.zoom">Büyüt</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="cert-card" data-cert-cat="ach">
+          <button type="button" class="cert-thumb-btn" aria-label="Atılım Araştırma Günleri belgesini büyüt"><img src="assets/cert-12-2022.webp" width="1200" height="848" alt="Atılım Araştırma Günleri katılım belgesi" loading="lazy"></button>
+          <div class="cert-body">
+            <span class="cert-org">Atılım Üniversitesi · 2022</span>
+            <h2 class="cert-name">Atılım Araştırma Günleri</h2>
+            <div class="cert-foot">
+              <button type="button" class="text-link" data-cert-zoom style="background:none;border:0;padding:0" data-i18n="certs.zoom">Büyüt</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="cert-card" data-cert-cat="ach">
+          <button type="button" class="cert-thumb-btn" aria-label="IBM CyberStart sertifikasını büyüt"><img src="assets/cert-13-2024.webp" width="1200" height="849" alt="IBM SkillsBuild ve Kodluyoruz CyberStart sertifikası" loading="lazy"></button>
+          <div class="cert-body">
+            <span class="cert-org">IBM SkillsBuild · 2024</span>
+            <h2 class="cert-name">IBM &amp; Kodluyoruz: CyberStart</h2>
+            <div class="cert-foot">
+              <button type="button" class="text-link" data-cert-zoom style="background:none;border:0;padding:0" data-i18n="certs.zoom">Büyüt</button>
+              <a href="https://verified.sertifier.com/tr/verify/95092955716289" class="text-link text-link-amber cert-verify" target="_blank" rel="noopener noreferrer"><span data-i18n="certs.verify">Doğrula</span><svg class="icon icon-sm"><use href="#ic-arrow-up-right"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="cert-card" data-cert-cat="ach">
+          <button type="button" class="cert-thumb-btn" aria-label="Aselsan İş Hayatı 101 belgesini büyüt"><img src="assets/cert-14-2022.webp" width="1200" height="845" alt="Aselsan İş Hayatı 101 katılım belgesi" loading="lazy"></button>
+          <div class="cert-body">
+            <span class="cert-org">Aselsan · 2022</span>
+            <h2 class="cert-name">Aselsan İş Hayatı 101</h2>
+            <div class="cert-foot">
+              <button type="button" class="text-link" data-cert-zoom style="background:none;border:0;padding:0" data-i18n="certs.zoom">Büyüt</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="cert-card" data-cert-cat="sw">
+          <button type="button" class="cert-thumb-btn" aria-label="Python 101 belgesini büyüt"><img src="assets/cert-15-2019.webp" width="1200" height="839" alt="Siber Güvenlik Kümelenmesi Python 101 sertifikası" loading="lazy"></button>
+          <div class="cert-body">
+            <span class="cert-org">Siber Güvenlik Kümelenmesi · 2019</span>
+            <h2 class="cert-name">Python 101</h2>
+            <div class="cert-foot">
+              <button type="button" class="text-link" data-cert-zoom style="background:none;border:0;padding:0" data-i18n="certs.zoom">Büyüt</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="cert-card" data-cert-cat="ach">
+          <button type="button" class="cert-thumb-btn" aria-label="TÜBİTAK Bilim Fuarları belgesini büyüt"><img src="assets/cert-16-2018.webp" width="1200" height="871" alt="TÜBİTAK Bilim Fuarları katılım belgesi" loading="lazy"></button>
+          <div class="cert-body">
+            <span class="cert-org">TÜBİTAK · 2018</span>
+            <h2 class="cert-name">TÜBİTAK Bilim Fuarları</h2>
+            <div class="cert-foot">
+              <button type="button" class="text-link" data-cert-zoom style="background:none;border:0;padding:0" data-i18n="certs.zoom">Büyüt</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span data-i18n="footer.note">Furkan İzgi · Ankara, Türkiye · Askerlik: Tamamlandı · İş Tekliflerine Açık</span>
+      <div class="footer-links">
+        <a href="index.html" data-i18n="certs.backHome">Ana Sayfa</a>
+        <a href="https://github.com/furkan-izgi" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/furkan-izgi" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="#top" data-i18n="footer.backTop">Yukarı Dön</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="modal-panel modal-panel-wide">
+      <div class="modal-head">
+        <div>
+          <h2 id="lightbox-title" class="modal-title"></h2>
+          <p id="lightbox-org" class="mono" style="margin:0.15rem 0 0;font-size:0.74rem;color:var(--amber)"></p>
+        </div>
+        <button type="button" class="modal-close" data-i18n-aria="modal.close" aria-label="Kapat">
+          <svg class="icon"><use href="#ic-close"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="lightbox-stage" id="lightbox-stage"></div>
+        <div class="lightbox-bar">
+          <div style="display:flex;gap:0.5rem">
+            <button type="button" id="lightbox-prev" class="btn btn-secondary" style="min-height:38px;padding:0 0.9rem">
+              <svg class="icon icon-sm"><use href="#ic-arrow-left"/></svg>
+              <span data-i18n="certs.prev">Önceki</span>
+            </button>
+            <button type="button" id="lightbox-next" class="btn btn-secondary" style="min-height:38px;padding:0 0.9rem">
+              <span data-i18n="certs.next">Sonraki</span>
+              <svg class="icon icon-sm"><use href="#ic-arrow-right"/></svg>
+            </button>
+          </div>
+          <a id="lightbox-verify" class="btn btn-amber-outline" target="_blank" rel="noopener noreferrer" hidden>
+            <span data-i18n="certs.verify">Doğrula</span>
+            <svg class="icon icon-sm"><use href="#ic-arrow-up-right"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="fi-toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

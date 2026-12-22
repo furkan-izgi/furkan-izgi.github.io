@@ -1,217 +1,354 @@
-/* ───────────────────────────────────────────
-   i18n.js  –  lightweight static-site i18n
-   Supports: tr, en
-   ─────────────────────────────────────────── */
+/* Bilingual dictionary for furkan-izgi.github.io (TR / EN) */
+const FI_I18N = {
+  tr: {
+    'meta.homeTitle': 'Furkan İzgi — Elektrik-Elektronik & Gömülü Yazılım Mühendisi',
+    'meta.homeDesc': 'Furkan İzgi — Şu an Ankara’da, askerliği tamamlanmış, tam zamanlı iş tekliflerine açık Elektrik-Elektronik ve Gömülü Yazılım Mühendisi. Airties ve TÜBİTAK SAGE deneyimi.',
+    'meta.certsTitle': 'Furkan İzgi — Sertifikalar',
+    'meta.certsDesc': 'Furkan İzgi — C, C++, Python, Git, MATLAB/Simulink, TÜBİTAK SAGE ve TEKNOFEST dahil 16 eğitim ve başarı sertifikası.',
 
-const SUPPORTED = ['tr', 'en'];
-const LABELS    = { tr: 'TR', en: 'EN' };
-const STORAGE_KEY = 'fi_lang';
+    'skip.main': 'İçeriğe geç',
+    'nav.overview': 'Genel',
+    'nav.experience': 'Deneyim',
+    'nav.projects': 'Projeler',
+    'nav.certs': 'Sertifikalar',
+    'nav.contact': 'İletişim',
+    'nav.menu': 'Menüyü aç',
 
-const dict = {
-  /* ── nav ── */
-  'nav.exp':         { tr:'Deneyim',      en:'Experience'   },
-  'nav.ats':         { tr:'Teknik Özet',  en:'Tech Summary' },
-  'nav.projects':    { tr:'Projeler',     en:'Projects'     },
-  'nav.certs':       { tr:'Sertifikalar', en:'Certificates' },
-  'nav.contact':     { tr:'İletişim',     en:'Contact'      },
+    'hero.status': 'İş Tekliflerine Açık · Ankara',
+    'hero.role': 'Elektrik-Elektronik & Gömülü Yazılım Mühendisi',
+    'hero.lead': 'Airties ve TÜBİTAK SAGE geçmişiyle Gömülü Linux, kernel/BSP crash analizi, STM32 sürücüleri ve test otomasyonu.',
+    'hero.ctaProjects': 'Projeleri Aç',
+    'hero.ctaEmail': 'E-posta',
+    'hero.metaLoc': 'Ankara · Taşınmaya Açık',
+    'hero.metaMil': 'Askerlik: Tamamlandı',
+    'hero.metaEdu': 'Atılım EEM · 3.37/4.00',
+    'hero.metaLang': 'YDS 70',
+    'hero.photoTag': 'LAB',
+    'hero.photoCaption': 'Gömülü Sistemler & Doğrulama',
 
-  /* ── hero ── */
-  'hero.eyebrow':    { tr:'Yeni Fırsatlara Açık', en:'Open to New Opportunities' },
-  'hero.title':      { tr:'Gömülü Yazılım Mühendisi / Elektrik-Elektronik Mühendisi', en:'Embedded Software Engineer / Electrical-Electronics Engineer' },
-  'hero.subtitle':   { tr:'Linux, BSP/kernel ve C/Python sistemleri üzerine gelişim', en:'Development on Linux, BSP/kernel and C/Python systems' },
-  'hero.lead':       { tr:'Airties ve TÜBİTAK SAGE\'de 2+ yıl deneyime sahip Gömülü Yazılım Mühendisi. Gömülü Linux tabanlı Wi-Fi ürünlerinin BSP, Linux kernel, userspace ve DHD katmanlarında crash analizi yapıyor; saha problemlerini çözüyor, patch entegrasyonunu yürütüyor ve Python/Bash tabanlı scriptlerle problemleri tekrar üretiyorum. Kök neden analizi, sürücü incelemesi ve tedarikçi (Broadcom, Capgemini, AT&T) koordinasyonunda deneyimliyim. Yapay zekâ araçlarını geliştirme süreçlerime entegre ederek verimliliğimi %25 artırdım.',
-                       en:'Embedded Software Engineer with 2+ years of experience at Airties and TÜBİTAK SAGE. I perform crash analysis across the BSP, Linux kernel, userspace and DHD layers of embedded Linux based Wi-Fi products; I resolve field issues, drive patch integration, and develop Python and Bash based scripts to reproduce problems. Experienced in root cause analysis, driver investigation and vendor coordination (Broadcom, Capgemini, AT&T). By integrating AI tools into my workflows, I increased my productivity by 25%.' },
-  'hero.keywords':   { tr:'Embedded C • Embedded Linux • Kernel • BSP • Wi-Fi • DHD • Crash Analysis • Python • Bash • AI', en:'Embedded C • Embedded Linux • Kernel • BSP • Wi-Fi • DHD • Crash Analysis • Python • Bash • AI' },
+    'strip.airtiesDate': 'Haz 2025 – Eyl 2026',
+    'strip.airtiesStat': '%50 hızlı RCA',
+    'strip.sageDate': '2023 – 2024 · STAR & Staj',
+    'strip.stm32Sub': 'BMP280 · MPU6050 · BH1750',
+    'strip.stm32Live': 'Wokwi Canlı',
+    'strip.archiveTitle': 'Atev22 & Arşiv',
+    'strip.archiveSub': 'TEKNOFEST Finalist',
+    'strip.archiveMeta': '16 Sertifika · 8+ Kurum',
 
-  /* ── buttons ── */
-  'btn.github':      { tr:'GitHub',        en:'GitHub'       },
-  'btn.linkedin':    { tr:'LinkedIn',      en:'LinkedIn'     },
-  'btn.mail':        { tr:'E-posta',       en:'Email'        },
+    'projects.titlePrefix': 'Seçme',
+    'projects.titleItalic': 'Çalışmalar',
+    'projects.desc': 'Gerçek PCB/3D render karşılaştırması, tarayıcıda çalışan STM32 Wokwi simülasyonları ve anonimleştirilmiş vaka özetleri.',
+    'filter.all': 'Tümü',
+    'filter.embedded': 'Gömülü',
+    'filter.automation': 'Otomasyon',
+    'filter.hardware': 'Donanım',
 
-  /* ── ATS keyword summary ── */
-  'ats.kicker':      { tr:'TEKNİK ÖZET',         en:'TECHNICAL SUMMARY' },
-  'ats.heading':     { tr:'Teknoloji Altyapısı',  en:'Technology Stack' },
-  'ats.cat1':        { tr:'Diller',               en:'Languages' },
-  'ats.cat1v':       { tr:'C, Gömülü C, Python, Bash, C++ (Temel), C# (Temel)', en:'C, Embedded C, Python, Bash, C++ (Basic), C# (Basic)' },
-  'ats.cat2':        { tr:'Geliştirici Araçları', en:'Developer Tools' },
-  'ats.cat2v':       { tr:'Git, Gerrit, Jira, Confluence, GDB, objdump, patch yönetimi, tedarikçi koordinasyonu, Agile, yapay zekâ destekli geliştirme', en:'Git, Gerrit, Jira, Confluence, GDB, objdump, patch management, vendor coordination, Agile, AI-assisted development' },
-  'ats.cat3':        { tr:'Teknolojiler',         en:'Technologies' },
-  'ats.cat3v':       { tr:'Gömülü Linux, Linux Kernel, BSP, Wi-Fi ve kablosuz ağlar, DHD, Wi-Fi extender teknolojileri, cihaz log analizi', en:'Embedded Linux, Linux Kernel, BSP, Wi-Fi and wireless networks, DHD, Wi-Fi extender technologies, device log analysis' },
-  'ats.cat4':        { tr:'Alanlar',              en:'Domains' },
-  'ats.cat4v':       { tr:'Embedded Systems, Wireless Networking, Kernel/Userspace/DHD Crash Analysis, Root Cause Analysis, Test Automation, Defense Industry, AI-Assisted Development', en:'Embedded Systems, Wireless Networking, Kernel/Userspace/DHD Crash Analysis, Root Cause Analysis, Test Automation, Defense Industry, AI-Assisted Development' },
+    'proj.atev.title': 'Atev22 PCB & Telemetri',
+    'proj.atev.desc': 'TEKNOFEST-TÜBİTAK Efficiency Challenge finalist aracının Arduino Mega tabanlı telemetri ve röle yönetim kartı; HMI, sensör entegrasyonu ve pist doğrulaması.',
+    'proj.atev.badgeReal': 'Gerçek PCB',
+    'proj.atev.badgeRender': '3D Render',
+    'proj.atev.top': 'Üst Yüz',
+    'proj.atev.bottom': 'Alt Yüz',
+    'proj.atev.sliderAria': 'Gerçek PCB ve 3D render karşılaştırma sürgüsü',
+    'proj.atev.tagFinalist': 'TEKNOFEST Finalist',
+    'proj.atev.tagHardware': 'Donanım',
+    'proj.atev.details': 'Detayları Gör',
 
-  /* ── impact metrics ── */
-  'impact.kicker':   { tr:'ETKİ METRİKLERİ', en:'IMPACT METRICS' },
-  'impact.heading':  { tr:'Rakamlarla özet',  en:'At a glance' },
-  'impact1.value':   { tr:'Airties',          en:'Airties' },
-  'impact1.label':   { tr:'Software Engineer — Gömülü Ar-Ge (aktif rol)', en:'Software Engineer — Embedded R&D (active role)' },
-  'impact2.value':   { tr:'%50',              en:'50%' },
-  'impact2.label':   { tr:'crash analizi ilk inceleme/kök neden süresi azalması', en:'reduction in initial triage / root-cause time' },
-  'impact3.value':   { tr:'%25',              en:'25%' },
-  'impact3.label':   { tr:'AI destekli geliştirme ve test verimliliği artışı', en:'AI-assisted development & testing productivity gain' },
-  'impact4.value':   { tr:'2+ yıl',           en:'2+ years' },
-  'impact4.label':   { tr:'toplam gömülü yazılım deneyimi (Airties + TÜBİTAK SAGE)', en:'total embedded software experience (Airties + TÜBİTAK SAGE)' },
-  'impact5.value':   { tr:'%100',             en:'100%' },
-  'impact5.label':   { tr:'regresyonsuz patch/kararlılık düzeltmesi teslimi', en:'regression-free delivery of stability fixes' },
-  'impact6.value':   { tr:'B2',               en:'B2' },
-  'impact6.label':   { tr:'İngilizce — Upper Intermediate', en:'English — Upper Intermediate' },
+    'proj.stm32.title': 'STM32 HAL Sürücüleri',
+    'proj.stm32.desc': 'I2C/SPI haberleşme, kalibrasyon, sabit noktalı kompanzasyon ve kesme tabanlı okuma yöneten 3 modüler C11 sürücü kütüphanesi; yeşil CI ve 3 canlı Wokwi simülasyonu.',
+    'proj.stm32.wokwi': 'Wokwi Canlı',
 
-  /* ── experience ── */
-  'exp.kicker':      { tr:'DENEYİM',             en:'EXPERIENCE'              },
-  'exp.heading':     { tr:'Profesyonel Deneyim', en:'Professional Experience' },
+    'proj.airtest.title': 'AirTest & Crash RCA',
+    'proj.airtest.desc': 'Airties Wi-Fi extender ürünlerinde saha senaryolarını yeniden üreten Python web/CLI test platformu (AirTest) ve userspace crash dump triage otomasyonu.',
+    'proj.airtest.pipe1': 'Log',
+    'proj.airtest.pipe2': 'objdump',
+    'proj.airtest.pipe3': 'Patch',
+    'proj.airtest.pipe4': 'Rapor',
+    'proj.airtest.notePrefix': 'Userspace crash RCA:',
+    'proj.airtest.noteValue': '%50 daha kısa süre',
+    'proj.airtest.tagAuto': 'Test Otomasyonu',
+    'proj.airtest.internal': 'Kurum İçi Proje',
+    'proj.airtest.case': 'Vaka Özeti',
 
-  'exp0.date':       { tr:'Haziran 2025 – Devam Ediyor', en:'June 2025 – Present' },
-  'exp0.role':       { tr:'Yazılım Mühendisi — Gömülü Ar-Ge', en:'Software Engineer — Embedded R&D' },
-  'exp0.loc':        { tr:'İzmir, Türkiye • Tam zamanlı • Hibrit', en:'İzmir, Türkiye • Full-time • Hybrid' },
-  'exp0.b1':         { tr:'Userspace Crash Dump analizini otomatikleştiren bir araç geliştirerek ilk inceleme ve kök neden tespit süresini %50 azalttım.', en:'Developed a tool that automates Userspace Crash Dump analysis, reducing initial triage and root-cause identification time by 50%.' },
-  'exp0.b2':         { tr:'Claude gibi yapay zekâ araçlarını kodlama, hata ayıklama, log analizi ve test geliştirme süreçlerinde kullanarak problem çözme ve test verimliliğini %25 artırdım.', en:'Increased problem-solving and testing efficiency by 25% by using AI tools such as Claude for coding, debugging, log analysis and test development.' },
-  'exp0.b3':         { tr:'Extender cihazlarının BSP, Linux kernel ve userspace katmanlarındaki saha problemlerinin uçtan uca sahipliğini üstlenerek çözüme ulaştırdım.', en:'Took end-to-end ownership of field issues in the BSP, Linux kernel and userspace layers of extender devices and drove them to resolution.' },
-  'exp0.b4':         { tr:'Kernel Crash Dump\'ları objdump ile analiz edip kök nedenleri belirledim; tedarikçi incelemesi ve entegrasyon öncesinde patch geliştirip doğruladım.', en:'Analyzed Kernel Crash Dumps with objdump and traced faults through the codebase to determine root causes; developed and validated patches prior to vendor review and integration.' },
-  'exp0.b5':         { tr:'Broadcom, Capgemini ve AT&T ile tedarikçi iletişiminin sahipliğini üstlenerek logları ve test sonuçlarını analiz edip çözüm süreçlerini koordine ettim.', en:'Owned communication with vendors (Broadcom, Capgemini, AT&T) for issues under my responsibility, analyzing logs and test results and coordinating resolution processes.' },
-  'exp0.b6':         { tr:'İç ekiplerden ve tedarikçilerden gelen patch\'leri entegre edip doğrulayarak kararlılık düzeltmelerinin %100 regresyonsuz teslimini sağladım.', en:'Integrated and validated patches from internal teams and vendors, ensuring 100% regression-free delivery of stability fixes.' },
-  'exp0.b7':         { tr:'Otomatik testler çalıştıran, görsel ve yazılı raporlar üreten Python tabanlı web + CLI uygulaması <strong>AirTest</strong>\'i tasarlayıp geliştirdim.', en:'Designed and developed <strong>AirTest</strong>, a Python-based web + CLI application that runs automated tests and generates visual and written reports.' },
-  'exp0.b8':         { tr:'Saha senaryolarını yeniden üreten Python ve Bash scriptleri yazarak tekrarlanabilir doğrulama döngüsünü hızlandırdım.', en:'Wrote Python and Bash scripts that reproduce field scenarios, accelerating the repeatable validation loop.' },
+    'proj.sage.title': 'NVRAM Debugging & Güç Kartı Test GUI',
+    'proj.sage.desc': 'TÜBİTAK SAGE bünyesinde FreeBSD/VxWorks NVRAM sürücüsü üzerinde düşük seviyeli DMA/hata ayıklama ve savunma güç kartları için C# / Visual C++ doğrulama yazılımları.',
+    'proj.sage.tagDefense': 'Savunma Test',
+    'proj.sage.case': 'Vaka Özeti',
 
-  'exp1.date':       { tr:'Şubat 2024 – Haziran 2024', en:'February 2024 – June 2024' },
-  'exp1.role':       { tr:'TÜBİTAK STAR — Gömülü Yazılım Geliştirici', en:'TÜBİTAK STAR — Embedded Software Developer' },
-  'exp1.loc':        { tr:'Ankara, Türkiye • Ofiste • Yarı Zamanlı', en:'Ankara, Türkiye • On-site • Part-Time' },
-  'exp1.b1':         { tr:'Savunma sanayi donanımları için geliştirilen GUI tabanlı test uygulamalarını WinForms C# ve Visual C++ kullanarak güncelledim.', en:'Updated GUI-based test applications developed for defense industry hardware using WinForms C# and Visual C++.' },
-  'exp1.b2':         { tr:'Donanım seviyesindeki test kapsamını ve doğrulama yeteneklerini genişleten ek bir test uygulamasını sıfırdan geliştirdim.', en:'Developed an additional test application from scratch that extended hardware-level test coverage and verification capabilities.' },
+    'exp.titlePrefix': 'Deneyim',
+    'exp.titleItalic': 'Çizelgesi',
+    'exp.summary': '15 ay tam zamanlı · 12 ay savunma',
+    'exp.airties.date': 'Haz 2025 – Eyl 2026',
+    'exp.airties.dur': '15 ay',
+    'exp.airties.loc': 'İzmir · Tam Zamanlı · Hibrit',
+    'exp.airties.role': 'Yazılım Mühendisi (Gömülü Ar-Ge)',
+    'exp.airties.b1': 'hostapd, EasyMesh, acsd ve Broadcom sürücü C kod tabanında IEEE 802.11 ve L2/L3 saha hatalarının kök nedenini analiz edip patch önerileri ürettim.',
+    'exp.airties.b2': 'Userspace crash dump analizini otomatikleştiren araçla ilk inceleme ve RCA süresini %50 kısalttım.',
+    'exp.airties.b3': 'Kernel crash dump’larını objdump/GDB ile inceleyip assembly–C eşleştirmesi yaptım; Broadcom ile teknik koordinasyon ve regresyon doğrulama yürüttüm.',
+    'exp.airties.b4': 'Saha senaryolarını simüle edip raporlayan Python tabanlı web/CLI test platformu AirTest’i geliştirdim; Gerrit code review süreçlerine katkı verdim ve 1 yıl aktif Claude Code kullandım.',
 
-  'exp2.date':       { tr:'Temmuz 2023 – Ocak 2024', en:'July 2023 – January 2024' },
-  'exp2.role':       { tr:'Gömülü Yazılım Geliştirici', en:'Embedded Software Developer' },
-  'exp2.loc':        { tr:'Ankara, Türkiye • Ofiste • Uzun Dönem Stajyer', en:'Ankara, Türkiye • On-site • Long Term Intern' },
-  'exp2.b1':         { tr:'Bir NVRAM sürücüsüne breakpoint ve watchpoint ekleyerek FreeBSD ve VxWorks altındaki çalışma akışını analiz edip hata ayıklama çalışmaları yürüttüm.', en:'Added breakpoints and watchpoints to an NVRAM driver to analyze its execution flow under FreeBSD and VxWorks, and carried out debugging work.' },
-  'exp2.b2':         { tr:'DMA, bellek işlemleri, cihaz sürücüleri ve düşük seviyeli sistem davranışı konularında uygulamalı deneyim kazandım.', en:'Gained hands-on experience with DMA, memory operations, device drivers and low-level system behavior.' },
+    'exp.sage.date': 'Tem 2023 – Haz 2024',
+    'exp.sage.dur': '12 ay toplam',
+    'exp.sage.loc': 'Ankara · Ofiste',
+    'exp.star.title': 'TÜBİTAK STAR · Yarı Zamanlı',
+    'exp.star.date': 'Şub 2024 – Haz 2024',
+    'exp.star.b1': 'Savunma güç kartları için mevcut WinForms C# ve Visual C++ GUI test uygulamalarını güncelledim ve yeni bir kart için sıfırdan doğrulama uygulaması geliştirdim.',
 
-  /* ── education ── */
-  'edu.kicker':      { tr:'EĞİTİM',                en:'EDUCATION'             },
-  'edu.name':        { tr:'Atılım Üniversitesi',   en:'Atılım University'     },
-  'edu.heading':     { tr:'Akademik Geçmiş',        en:'Academic Background'  },
-  'edu1.dept':       { tr:'Elektrik-Elektronik Mühendisliği (Lisans)', en:'Electrical-Electronics Engineering (B.Sc.)' },
-  'edu1.desc':       { tr:'<strong>GNO:</strong> 3.37 / 4.00 (Tam Burslu) <br> Gömülü sistemler ağırlıklı müfredat. TEKNOFEST Efficiency Challenge finalisti (Atev22) ve 2 Lisans Araştırma Projesi.',
-                       en:'<strong>GPA:</strong> 3.37 / 4.00 (Full Scholarship) <br> Curriculum focused on embedded systems. TEKNOFEST Efficiency Challenge finalist (Atev22) and 2 Undergraduate Research Projects.' },
+    'exp.intern.title': 'Uzun Dönem Stajyer',
+    'exp.intern.date': 'Tem 2023 – Oca 2024',
+    'exp.intern.b1': 'FreeBSD ve VxWorks altındaki NVRAM sürücüsünü breakpoint/watchpoint ile izleyip DMA transferleri ve bellek erişimlerini hedef donanımda doğruladım.',
 
-  /* ── certificates preview ── */
-  'prevcerts.kicker':  { tr:'SERTİFİKALAR',         en:'CERTIFICATES' },
-  'prevcerts.heading': { tr:'Öne çıkan sertifikalar', en:'Featured certificates' },
-  'prevcerts.viewall': { tr:'Tümünü Görüntüle (16)', en:'View All (16)' },
+    'exp.edu.date': '2020 – 2024',
+    'exp.edu.dur': '4 yıl',
+    'exp.edu.org': 'Atılım Üniversitesi',
+    'exp.edu.loc': 'Ankara · Tam Burslu',
+    'exp.edu.role': 'Elektrik-Elektronik Mühendisliği (Lisans) · %100 İngilizce',
+    'exp.edu.gpa': 'GNO 3.37 / 4.00 · LAP I (IQRF RF) · LAP II (Plazma ML)',
 
-  /* ── projects ── */
-  'proj.kicker':     { tr:'SEÇME PROJELER', en:'SELECTED PROJECTS' },
-  'proj.heading':    { tr:'Mühendislik projeleri', en:'Engineering projects' },
-  'proj.sub':        { tr:'Projelerin kaynak kodlarını bağlantıya tıklayarak inceleyebilirsiniz.', en:'Click the link to view the source code of each project.' },
-  'proj.view':       { tr:'Kaynak Kodu İncele', en:'View Source Code' },
+    'stack.titlePrefix': 'Teknik',
+    'stack.titleItalic': 'Yığın',
+    'stack.legendCore': 'Günlük / Çekirdek',
+    'stack.legendOther': 'İlgili / Araç',
+    'stack.c1.title': 'Programlama',
+    'stack.c2.title': 'Gömülü & RTOS',
+    'stack.c3.title': 'Ağ & Kablosuz',
+    'stack.c4.title': 'Hata Ayıklama & Test',
+    'stack.c5.title': 'Araçlar & Süreçler',
+    'stack.extra1': 'Patch Yönetimi',
+    'stack.extra2': 'Vendor Koordinasyonu',
+    'stack.extra3': 'Agile',
+    'stack.extra4': 'Claude Code (1 yıl)',
+    'stack.factStatusLabel': 'Durum',
+    'stack.factStatusVal': 'İş Tekliflerine Açık',
+    'stack.factLocLabel': 'Konum',
+    'stack.factLocVal': 'Ankara · Taşınmaya Açık',
+    'stack.factMilLabel': 'Askerlik',
+    'stack.factMilVal': 'Tamamlandı',
+    'stack.factLangLabel': 'İngilizce',
+    'stack.factLangVal': 'B2 · YDS 70 / 100',
+    'stack.certsTitle': '16 Sertifika · 8+ Kurum',
+    'stack.certsSub': 'BTK · MathWorks · TÜBİTAK SAGE · TEKNOFEST',
+    'stack.certsCta': 'Tümünü Gör',
 
-  'proj1.title':     { tr:'AirTest', en:'AirTest' },
-  'proj1.problem':   { tr:'Ağ extender cihazlarında sahadaki hataların analizi ve otomasyonu.', en:'Analysis and automation of field errors in network extender devices.' },
-  'proj1.solution':  { tr:'AT&amp;T için üretilen extender cihazlarda saha koşullarında hataları yeniden üretmek, senaryo tabanlı testler çalıştırmak ve sonuçları görsel/yazılı raporlamak için geliştirilen Python tabanlı web + CLI yazılımı.', en:'Python-based web + CLI software developed to reproduce defects under real field conditions on extender devices for AT&T, run scenario-based tests and report the results in visual and written form.' },
-  'proj2.title':     { tr:'STM32 HAL Sensör Sürücüleri', en:'STM32 HAL Sensor Drivers' },
-  'proj2.problem':   { tr:'IMU, Basınç ve Ortam Işığı sensörlerinin modüler biçimde okunması.', en:'Modular reading of IMU, Pressure, and Ambient Light sensors.' },
-  'proj2.solution':  { tr:'Başlatma, kalibrasyon, veri toplama ve kompanzasyon hesaplamalarını kapsayan modüler I2C/SPI tabanlı C sürücü kütüphaneleri.', en:'Modular I2C/SPI based C driver libraries covering initialization, calibration, data acquisition and compensation calculations.' },
-  'proj3.title':     { tr:'LabView Sensör Uygulaması', en:'LabView Sensor App' },
-  'proj3.problem':   { tr:'Sensör verilerinin gerçek zamanlı işlenmesi ve raporlanması.', en:'Real-time processing and reporting of sensor data.' },
-  'proj3.solution':  { tr:'HC-SR04 ultrasonik sensöründen gelen gerçek zamanlı veriyi işleyen, grafik arayüzde gösteren ve tek tıkla Excel\'e aktaran görsel veri kaydı ve izleme sistemi.', en:'Visual data logging and monitoring system that processes real-time data from an HC-SR04 ultrasonic sensor, displays it on a graphical interface and exports it to Excel with a single click.' },
-  'proj4.title':     { tr:'OpenCV Çalışmaları', en:'OpenCV Works' },
-  'proj4.problem':   { tr:'Görüntü işleme ve analiz süreçlerinde pratik.', en:'Practice in image processing and analysis workflows.' },
-  'proj4.solution':  { tr:'Python ve OpenCV kütüphanesi ile geliştirilmiş görüntü işleme projeleri.', en:'Image processing projects developed with Python and OpenCV library.' },
+    'research.titlePrefix': 'Lisans',
+    'research.titleItalic': 'Araştırmaları',
+    'research.lap1.meta': 'LAP I · RF & Yayılım',
+    'research.lap1.title': 'Kentsel, Yarı Kırsal ve Kırsal Ortamlarda IQRF Ağları için Yayılım Ölçümleri',
+    'research.lap1.desc': 'Farklı çevre koşullarında kablosuz sinyal yayılımı ve bağlantı güvenilirliği için saha ölçüm kampanyası ve veri analizi.',
+    'research.lap2.meta': 'LAP II · Makine Öğrenmesi',
+    'research.lap2.title': 'Plazma Spektroskopisi Spektrumlarının Makine Öğrenmesi ile Sınıflandırılması',
+    'research.lap2.desc': 'Deneysel optik spektrum verilerinin ön işlenmesi ve sınıflandırma modelleriyle otomatik tanımlanması.',
 
-  /* ── contact ── */
-  'contact.kicker':  { tr:'İLETİŞİM', en:'CONTACT' },
-  'contact.heading': { tr:'Yeni kariyer fırsatlarına ve heyecan verici projelere açığım.', en:'I am open to new career opportunities and exciting projects.' },
-  'contact.sub':     { tr:'Mühendislik odaklı tam zamanlı iş teklifleri, yazılım/donanım rolleri veya profesyonel bağlantılar için bana e-posta veya LinkedIn üzerinden ulaşabilirsiniz.',
-                       en:'You can contact me via email or LinkedIn for engineering-focused full-time job offers, software/hardware roles, or professional networking.' },
-  'btn.certs':       { tr:'Sertifikalar',   en:'Certificates'    },
-  'btn.schedule':    { tr:'Görüşme Planla', en:'Schedule a Call' },
-  
-  /* ── project metadata tags ── */
-  'proj.meta1':      { tr:'TEST OTOMASYONU', en:'TEST AUTOMATION' },
-  'proj.meta2':      { tr:'DRIVER GELİŞTİRME', en:'DRIVER DEVELOPMENT' },
-  'proj.meta3':      { tr:'VERİ TOPLAMA', en:'DATA ACQUISITION' },
-  'proj.meta4':      { tr:'GÖRÜNTÜ İŞLEME', en:'COMPUTER VISION' },
+    'contact.titlePrefix': 'Birlikte çalışmak veya',
+    'contact.titleItalic': 'tanışmak için.',
+    'contact.sub': 'Şu an Ankara’dayım ve askerlik hizmetimi tamamladım. Elektrik-elektronik, gömülü Linux, RTOS, kablosuz ağ veya donanım doğrulama rollerinde Türkiye genelinde taşınmaya ve tam zamanlı iş tekliflerine açığım.',
+    'contact.copyEmail': 'E-postayı Kopyala',
+    'contact.sendEmail': 'E-posta Gönder',
+    'toast.copied': 'E-posta adresi panoya kopyalandı: frknizgi.work@gmail.com',
 
-  /* ── project labels ── */
-  'proj.problemLabel': { tr:'Problem:', en:'Problem:' },
-  'proj.solutionLabel': { tr:'Çözüm:', en:'Solution:' },
-  'proj.private':      { tr:'Kurum İçi Proje', en:'Internal Project' },
+    'footer.note': 'Furkan İzgi · Ankara, Türkiye · Askerlik: Tamamlandı · İş Tekliflerine Açık',
+    'footer.backTop': 'Yukarı Dön',
 
-  /* ── certificate preview names ── */
-  'prevcert1.name':  { tr:'C Programlama Dili', en:'C Programming Language' },
-  'prevcert2.name':  { tr:'C++ Temelleri',      en:'C++ Fundamentals'      },
-  'prevcert3.name':  { tr:'Python Programlama', en:'Python Programming'    },
-  'prevcert4.name':  { tr:'Git ve GitHub',      en:'Git & GitHub'          },
-  'prevcert5.name':  { tr:'MATLAB Onramp',      en:'MATLAB Onramp'         },
-  'prevcert6.name':  { tr:'Simulink Onramp',    en:'Simulink Onramp'       },
+    'certs.titlePrefix': 'Sertifika',
+    'certs.titleItalic': 'Arşivi',
+    'certs.desc': 'Gömülü yazılım, C/C++, Python, MATLAB/Simulink, siber güvenlik ve yarışma katılım belgeleri. Büyütmek için belgeye tıklayın.',
+    'certs.statCount': '16 toplam sertifika',
+    'certs.statOrgs': '8+ kurum',
+    'certs.backHome': 'Ana Sayfa',
+    'certs.filterAll': 'Tümü',
+    'certs.filterSw': 'Yazılım',
+    'certs.filterSim': 'Simülasyon & Araç',
+    'certs.filterAch': 'Başarı & Kurumsal',
+    'certs.verify': 'Doğrula',
+    'certs.zoom': 'Büyüt',
+    'certs.prev': 'Önceki',
+    'certs.next': 'Sonraki',
 
-  /* ── certificates page ── */
-  'certs.back':      { tr:'Ana Sayfaya Dön',  en:'Back to Home'        },
-  'certs.kicker':    { tr:'SERTİFİKA ARŞİVİ', en:'CERTIFICATE ARCHIVE' },
-  'certs.title':     { tr:'Sertifikalar',     en:'Certificates'        },
-  'certs.lead':      { tr:'Gömülü yazılım, C/C++, Python, MATLAB/Simulink ve teknik gelişim sürecimi destekleyen eğitim ve katılım belgeleri.',
-                       en:'Training and participation certificates supporting my development in embedded software, C/C++, Python, MATLAB/Simulink, and engineering practice.' },
-  'certs.verify':    { tr:'Doğrula',              en:'Verify'             },
-  'certs.count':     { tr:'toplam sertifika',     en:'total certificates' },
-  'certs.orgs':      { tr:'kurum / organizasyon', en:'organizations'      },
+    'modal.close': 'Kapat',
+    'modal.problem': 'Problem',
+    'modal.approach': 'Yaklaşım',
+    'modal.verification': 'Doğrulama & Kanıt',
+    'modal.openGithub': 'GitHub’da Aç',
+    'modal.openWokwi': 'Yeni Sekmede Aç',
+    'modal.confidential': 'Kurum içi / gizli çalışma — açık kaynak kodu bulunmuyor.',
+    'wokwi.title': 'Canlı Wokwi STM32 Simülasyonu',
+    'wokwi.note': 'Simülasyon tarayıcı içinde üçüncü taraf Wokwi ortamında çalışır. BMP280 ve BH1750 projeleri özel C/WASM çip modelleri içerir.',
+  },
+
+  en: {
+    'meta.homeTitle': 'Furkan İzgi — Electrical-Electronics & Embedded Software Engineer',
+    'meta.homeDesc': 'Furkan İzgi — Electrical & Electronics and Embedded Software Engineer currently based in Ankara, military service completed, open to full-time job offers. Airties and TÜBİTAK SAGE experience.',
+    'meta.certsTitle': 'Furkan İzgi — Certificates',
+    'meta.certsDesc': 'Furkan İzgi — 16 verified training and achievement certificates across C, C++, Python, Git, MATLAB/Simulink, TÜBİTAK SAGE, and TEKNOFEST.',
+
+    'skip.main': 'Skip to content',
+    'nav.overview': 'Overview',
+    'nav.experience': 'Experience',
+    'nav.projects': 'Projects',
+    'nav.certs': 'Certificates',
+    'nav.contact': 'Contact',
+    'nav.menu': 'Toggle menu',
+
+    'hero.status': 'Open to Job Offers · Ankara',
+    'hero.role': 'Electrical-Electronics & Embedded Software Engineer',
+    'hero.lead': 'Embedded Linux, kernel/BSP crash analysis, STM32 drivers, and test automation backed by R&D roles at Airties and TÜBİTAK SAGE.',
+    'hero.ctaProjects': 'Explore Projects',
+    'hero.ctaEmail': 'Email',
+    'hero.metaLoc': 'Ankara · Open to Relocation',
+    'hero.metaMil': 'Military Service: Completed',
+    'hero.metaEdu': 'Atılım EEE · 3.37/4.00',
+    'hero.metaLang': 'YDS 70',
+    'hero.photoTag': 'LAB',
+    'hero.photoCaption': 'Embedded Systems & Verification',
+
+    'strip.airtiesDate': 'Jun 2025 – Sep 2026',
+    'strip.airtiesStat': '50% faster RCA',
+    'strip.sageDate': '2023 – 2024 · STAR & Intern',
+    'strip.stm32Sub': 'BMP280 · MPU6050 · BH1750',
+    'strip.stm32Live': 'Wokwi Live',
+    'strip.archiveTitle': 'Atev22 & Archive',
+    'strip.archiveSub': 'TEKNOFEST Finalist',
+    'strip.archiveMeta': '16 Certificates · 8+ Orgs',
+
+    'projects.titlePrefix': 'Selected',
+    'projects.titleItalic': 'Work',
+    'projects.desc': 'Real PCB vs 3D render comparison, live browser-based STM32 Wokwi simulations, and anonymized engineering case notes.',
+    'filter.all': 'All',
+    'filter.embedded': 'Embedded',
+    'filter.automation': 'Automation',
+    'filter.hardware': 'Hardware',
+
+    'proj.atev.title': 'Atev22 PCB & Telemetry',
+    'proj.atev.desc': 'Arduino Mega based telemetry and relay control PCB built for the TEKNOFEST-TÜBİTAK Efficiency Challenge finalist EV, covering HMI, sensor integration, and track tests.',
+    'proj.atev.badgeReal': 'Real PCB',
+    'proj.atev.badgeRender': '3D Render',
+    'proj.atev.top': 'Top Side',
+    'proj.atev.bottom': 'Bottom Side',
+    'proj.atev.sliderAria': 'Real PCB versus 3D render comparison slider',
+    'proj.atev.tagFinalist': 'TEKNOFEST Finalist',
+    'proj.atev.tagHardware': 'Hardware',
+    'proj.atev.details': 'View Details',
+
+    'proj.stm32.title': 'STM32 HAL Drivers',
+    'proj.stm32.desc': 'Three modular C11 I2C/SPI driver libraries with calibration, fixed-point compensation, and interrupt acquisition — backed by green CI and 3 live Wokwi simulations.',
+    'proj.stm32.wokwi': 'Wokwi Live',
+
+    'proj.airtest.title': 'AirTest & Crash RCA',
+    'proj.airtest.desc': 'Python web/CLI automated lab test platform (AirTest) for Embedded Linux Wi-Fi extenders alongside automated userspace crash dump triage.',
+    'proj.airtest.pipe1': 'Log',
+    'proj.airtest.pipe2': 'objdump',
+    'proj.airtest.pipe3': 'Patch',
+    'proj.airtest.pipe4': 'Report',
+    'proj.airtest.notePrefix': 'Userspace crash RCA:',
+    'proj.airtest.noteValue': '50% faster turnaround',
+    'proj.airtest.tagAuto': 'Test Automation',
+    'proj.airtest.internal': 'Internal Project',
+    'proj.airtest.case': 'Case Summary',
+
+    'proj.sage.title': 'NVRAM Debugging & Power Board Test GUI',
+    'proj.sage.desc': 'Low-level FreeBSD/VxWorks NVRAM driver debugging with DMA verification and WinForms C# / Visual C++ GUI test software for defense power boards at TÜBİTAK SAGE.',
+    'proj.sage.tagDefense': 'Defense Test',
+    'proj.sage.case': 'Case Summary',
+
+    'exp.titlePrefix': 'Experience',
+    'exp.titleItalic': 'Timeline',
+    'exp.summary': '15 mo full-time · 12 mo defense',
+    'exp.airties.date': 'Jun 2025 – Sep 2026',
+    'exp.airties.dur': '15 mo',
+    'exp.airties.loc': 'Izmir · Full-time · Hybrid',
+    'exp.airties.role': 'Software Engineer (Embedded R&D)',
+    'exp.airties.b1': 'Investigated IEEE 802.11 and L2/L3 field defects across hostapd, EasyMesh, acsd, and Broadcom driver C codebases to pinpoint root causes and propose verified patches.',
+    'exp.airties.b2': 'Built automated userspace crash dump analysis tooling, cutting initial triage and RCA turnaround time by 50%.',
+    'exp.airties.b3': 'Mapped objdump/GDB disassembly back to C source for kernel crash dumps, coordinated with Broadcom, and validated regression fixes on target hardware.',
+    'exp.airties.b4': 'Designed and built AirTest (Python web/CLI test automation platform); contributed to Gerrit code reviews and used Claude Code daily for 1 year.',
+
+    'exp.sage.date': 'Jul 2023 – Jun 2024',
+    'exp.sage.dur': '12 mo total',
+    'exp.sage.loc': 'Ankara · On-site',
+    'exp.star.title': 'TÜBİTAK STAR · Part-time',
+    'exp.star.date': 'Feb 2024 – Jun 2024',
+    'exp.star.b1': 'Updated WinForms C# and Visual C++ GUI test apps for defense power boards and built a new verification application from scratch.',
+
+    'exp.intern.title': 'Long-term Intern',
+    'exp.intern.date': 'Jul 2023 – Jan 2024',
+    'exp.intern.b1': 'Traced stalled execution in an NVRAM driver on FreeBSD and VxWorks using breakpoints/watchpoints and verified DMA transfers on target hardware.',
+
+    'exp.edu.date': '2020 – 2024',
+    'exp.edu.dur': '4 yr',
+    'exp.edu.org': 'Atılım University',
+    'exp.edu.loc': 'Ankara · Full Scholarship',
+    'exp.edu.role': 'B.Sc. Electrical & Electronics Engineering · 100% English',
+    'exp.edu.gpa': 'GPA 3.37 / 4.00 · LAP I (IQRF RF) · LAP II (Plasma ML)',
+
+    'stack.titlePrefix': 'Technical',
+    'stack.titleItalic': 'Stack',
+    'stack.legendCore': 'Core / Daily',
+    'stack.legendOther': 'Supporting / Tool',
+    'stack.c1.title': 'Programming',
+    'stack.c2.title': 'Embedded & RTOS',
+    'stack.c3.title': 'Networking & Wireless',
+    'stack.c4.title': 'Debugging & Testing',
+    'stack.c5.title': 'Tools & Workflows',
+    'stack.extra1': 'Patch Management',
+    'stack.extra2': 'Vendor Coordination',
+    'stack.extra3': 'Agile',
+    'stack.extra4': 'Claude Code (1 yr)',
+    'stack.factStatusLabel': 'Status',
+    'stack.factStatusVal': 'Open to Job Offers',
+    'stack.factLocLabel': 'Location',
+    'stack.factLocVal': 'Ankara · Open to Relocation',
+    'stack.factMilLabel': 'Military Service',
+    'stack.factMilVal': 'Completed',
+    'stack.factLangLabel': 'English',
+    'stack.factLangVal': 'B2 · YDS 70 / 100',
+    'stack.certsTitle': '16 Certificates · 8+ Orgs',
+    'stack.certsSub': 'BTK · MathWorks · TÜBİTAK SAGE · TEKNOFEST',
+    'stack.certsCta': 'View All',
+
+    'research.titlePrefix': 'Undergraduate',
+    'research.titleItalic': 'Research',
+    'research.lap1.meta': 'LAP I · RF & Propagation',
+    'research.lap1.title': 'Propagation Measurements for IQRF Networks in Urban, Semi-Rural, and Rural Environments',
+    'research.lap1.desc': 'Field measurement campaign and signal analysis evaluating wireless link reliability across diverse terrain profiles.',
+    'research.lap2.meta': 'LAP II · Machine Learning',
+    'research.lap2.title': 'Classification of Plasma Spectroscopy Spectra via Machine Learning',
+    'research.lap2.desc': 'Preprocessing experimental optical spectra and training classification pipelines for automated spectral identification.',
+
+    'contact.titlePrefix': 'Open to engineering roles',
+    'contact.titleItalic': 'and conversations.',
+    'contact.sub': 'Currently based in Ankara with military service completed. Open to full-time electrical-electronics, embedded Linux, RTOS, wireless, or hardware verification roles and relocation across Turkey.',
+    'contact.copyEmail': 'Copy Email',
+    'contact.sendEmail': 'Send Email',
+    'toast.copied': 'Email copied to clipboard: frknizgi.work@gmail.com',
+
+    'footer.note': 'Furkan İzgi · Ankara, Turkey · Military Service: Completed · Open to Offers',
+    'footer.backTop': 'Back to top',
+
+    'certs.titlePrefix': 'Certificate',
+    'certs.titleItalic': 'Archive',
+    'certs.desc': 'Training and participation certificates across embedded software, C/C++, Python, MATLAB/Simulink, and engineering competitions. Click any card to enlarge.',
+    'certs.statCount': '16 total certificates',
+    'certs.statOrgs': '8+ organizations',
+    'certs.backHome': 'Home',
+    'certs.filterAll': 'All',
+    'certs.filterSw': 'Software',
+    'certs.filterSim': 'Simulation & Tools',
+    'certs.filterAch': 'Awards & Programs',
+    'certs.verify': 'Verify',
+    'certs.zoom': 'Inspect',
+    'certs.prev': 'Previous',
+    'certs.next': 'Next',
+
+    'modal.close': 'Close',
+    'modal.problem': 'Problem',
+    'modal.approach': 'Approach',
+    'modal.verification': 'Verification & Proof',
+    'modal.openGithub': 'Open on GitHub',
+    'modal.openWokwi': 'Open in New Tab',
+    'modal.confidential': 'Confidential / internal work — source code is not public.',
+    'wokwi.title': 'Live Wokwi STM32 Simulation',
+    'wokwi.note': 'Runs inside the third-party Wokwi simulator. BMP280 and BH1750 demos include custom C/WASM sensor chip models.',
+  }
 };
 
-/* ── engine ── */
-function detectLang() {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  if (saved && SUPPORTED.includes(saved)) return saved;
-  const nav = (navigator.language || '').slice(0, 2).toLowerCase();
-  return SUPPORTED.includes(nav) ? nav : 'tr';
-}
-
-function applyLang(lang) {
-  document.documentElement.lang = lang;
-  localStorage.setItem(STORAGE_KEY, lang);
-
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (dict[key] && dict[key][lang]) {
-      el.innerHTML = dict[key][lang];
-    }
-  });
-
-  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-    const key = el.getAttribute('data-i18n-placeholder');
-    if (dict[key] && dict[key][lang]) {
-      el.setAttribute('placeholder', dict[key][lang]);
-    }
-  });
-
-  /* update calendar link */
-  const calLink = document.getElementById('cal-link');
-  if (calLink) {
-    const calUrls = {
-      tr: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=G%C3%B6r%C3%BC%C5%9Fme&add=frknizgi.work@gmail.com&details=Merhaba%20Furkan%2C%20sizinle%20g%C3%B6r%C3%BC%C5%9Fmek%20istiyorum.',
-      en: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Meeting&add=frknizgi.work@gmail.com&details=Hi%20Furkan%2C%20I%20would%20like%20to%20schedule%20a%20call%20with%20you.'
-    };
-    calLink.href = calUrls[lang] || calUrls.tr;
-  }
-
-  /* mark active pill */
-  document.querySelectorAll('.lang-pill').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.lang === lang);
-  });
-}
-
-function mountLangSwitcher() {
-  const host = document.getElementById('lang-switcher');
-  if (!host) return;
-  host.innerHTML = '';
-  SUPPORTED.forEach(code => {
-    const btn = document.createElement('button');
-    btn.className = 'lang-pill';
-    btn.dataset.lang = code;
-    btn.textContent = LABELS[code];
-    btn.setAttribute('aria-label', code.toUpperCase());
-    btn.addEventListener('click', () => applyLang(code));
-    host.appendChild(btn);
-  });
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  mountLangSwitcher();
-  applyLang(detectLang());
-});
+window.FI_I18N = FI_I18N;

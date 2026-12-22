@@ -1,320 +1,716 @@
 <!DOCTYPE html>
-<html lang="tr" class="home-page">
+<html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Furkan İzgi — Embedded Software Engineer with 2+ years of experience at Airties and TÜBİTAK SAGE. Embedded Linux, Linux Kernel, BSP, Wi-Fi, DHD crash analysis, C, Python, Bash, AI-assisted development.">
-    <title>Furkan İzgi | Embedded Software Engineer</title>
-    <link rel="stylesheet" href="css/home.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/2821/2821739.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Furkan İzgi — Elektrik-Elektronik &amp; Gömülü Yazılım Mühendisi</title>
+  <meta name="description" content="Furkan İzgi — Şu an Ankara’da, askerliği tamamlanmış, tam zamanlı iş tekliflerine açık Elektrik-Elektronik ve Gömülü Yazılım Mühendisi. Airties ve TÜBİTAK SAGE deneyimi.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://furkan-izgi.github.io/">
+  <meta property="og:title" content="Furkan İzgi — Elektrik-Elektronik &amp; Gömülü Yazılım Mühendisi">
+  <meta property="og:description" content="Ankara · Askerlik: Tamamlandı · İş Tekliflerine Açık — Gömülü Linux, STM32 HAL, Atev22 PCB ve test otomasyonu portfolyosu.">
+  <meta property="og:image" content="https://furkan-izgi.github.io/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/hero-workbench.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/site.css">
 </head>
-<body class="home-page">
-    <header class="site-header">
-        <a href="#top" class="brand" aria-label="Furkan İzgi">
-            <strong>Furkan İzgi</strong>
-        </a>
-        <nav class="nav-links" aria-label="Menu">
-            <a href="#experience" data-i18n="nav.exp">Experience</a>
-            <a href="#ats" data-i18n="nav.ats">Technical Summary</a>
-            <a href="#projects" data-i18n="nav.projects">Projects</a>
-            <a href="certificates.html" data-i18n="nav.certs">Certificates</a>
-            <a href="#contact" data-i18n="nav.contact">Contact</a>
-        </nav>
-        <div id="lang-switcher" class="lang-switcher" aria-label="Language"></div>
-    </header>
+<body data-page="home">
+  <a href="#main" class="skip-link" data-i18n="skip.main">İçeriğe geç</a>
 
-    <main id="top" class="shell">
+  <!-- Shared monoline SVG icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="ic-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="ic-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+      <symbol id="ic-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+      <symbol id="ic-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5c0-1.1.9-2 2-2s2 .9 2 2v5"/></symbol>
+      <symbol id="ic-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+      <symbol id="ic-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+      <symbol id="ic-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="ic-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="ic-swap" viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></symbol>
+      <symbol id="ic-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L7.5 21l4.5-2.5L16.5 21 15 13.5"/></symbol>
+      <symbol id="ic-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></symbol>
+      <symbol id="ic-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+      <symbol id="ic-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+      <symbol id="ic-code" viewBox="0 0 24 24"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M13.5 5l-3 14"/></symbol>
+      <symbol id="ic-wifi" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></symbol>
+      <symbol id="ic-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-2.4 2-3.2z"/></symbol>
+      <symbol id="ic-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/></symbol>
+    </defs>
+  </svg>
 
-        <!-- 1. HERO / RECRUITER PITCH -->
-        <section class="hero-full" aria-labelledby="hero-title">
-            <div class="ambient-glow"></div>
-            <p class="eyebrow">
-                <span class="pulse-dot"></span>
-                <span data-i18n="hero.eyebrow">Yeni Fırsatlara Açık</span>
-            </p>
-            <h1 id="hero-title">
-                <span class="hero-name">Furkan İzgi</span>
-                <span class="hero-role" data-i18n="hero.title">Gömülü Yazılım Mühendisi / Elektrik-Elektronik Mühendisi</span>
-            </h1>
-            <p class="hero-lead" data-i18n="hero.lead">Airties ve TÜBİTAK SAGE'de 2+ yıl deneyime sahip Gömülü Yazılım Mühendisi. Gömülü Linux tabanlı Wi-Fi ürünlerinin BSP, Linux kernel, userspace ve DHD katmanlarında crash analizi; saha problem çözümü, patch entegrasyonu ve tedarikçi (Broadcom, Capgemini, AT&T) koordinasyonu. Yapay zekâ araçlarını geliştirme süreçlerine entegre ederek verimliliğini %25 artıran mühendis.</p>
-            <p class="hero-keywords" data-i18n="hero.keywords">Embedded C • Embedded Linux • Kernel • BSP • Wi-Fi • DHD • Crash Analysis • Python • Bash • AI</p>
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="Furkan İzgi">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="32" height="32"><rect width="64" height="64" rx="15" fill="#DC9249"/><path d="M10 38h10l6-18 12 24 6-14h10" fill="none" stroke="#14100C" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="brand-name">Furkan İzgi</span>
+      </a>
+
+      <nav class="nav-capsule" aria-label="Ana menü">
+        <a href="#top" class="active" data-i18n="nav.overview">Genel</a>
+        <a href="#experience" data-i18n="nav.experience">Deneyim</a>
+        <a href="#projects" data-i18n="nav.projects">Projeler</a>
+        <a href="certificates.html" data-i18n="nav.certs">Sertifikalar</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Dil seçimi">
+          <button type="button" class="lang-btn active" data-lang="tr" aria-pressed="true">TR</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a href="#contact" class="nav-cta" data-i18n="nav.contact">İletişim</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" data-i18n-aria="nav.menu" aria-label="Menüyü aç">
+          <svg class="icon"><use href="#ic-menu"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobil menü">
+      <a href="#top" class="active" data-i18n="nav.overview">Genel</a>
+      <a href="#experience" data-i18n="nav.experience">Deneyim</a>
+      <a href="#projects" data-i18n="nav.projects">Projeler</a>
+      <a href="certificates.html" data-i18n="nav.certs">Sertifikalar</a>
+      <a href="#contact" data-i18n="nav.contact">İletişim</a>
+    </nav>
+  </header>
+
+  <main id="main" class="shell">
+    <!-- Hero Bento (Polish C) -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="hero-bento">
+        <div class="hero-intro">
+          <div class="hero-top">
+            <span class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-i18n="hero.status">İş Tekliflerine Açık · Ankara</span>
+            </span>
+
+            <h1 id="hero-heading" class="hero-title"><span class="serif-it">Furkan</span> İzgi</h1>
+            <p class="hero-role" data-i18n="hero.role">Elektrik-Elektronik &amp; Gömülü Yazılım Mühendisi</p>
+            <p class="hero-lead" data-i18n="hero.lead">Airties ve TÜBİTAK SAGE geçmişiyle Gömülü Linux, kernel/BSP crash analizi, STM32 sürücüleri ve test otomasyonu.</p>
+
             <div class="hero-actions">
-                <a href="https://linkedin.com/in/furkan-izgi" class="btn btn-warm" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-linkedin"></i>
-                    <span data-i18n="btn.linkedin">LinkedIn</span>
-                </a>
-                <a href="https://github.com/furkan-izgi" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-github"></i>
-                    <span data-i18n="btn.github">GitHub</span>
-                </a>
-                <a href="mailto:frknizgi.work@gmail.com" class="btn btn-ghost">
-                    <i class="fas fa-envelope"></i>
-                    <span data-i18n="btn.mail">E-posta</span>
-                </a>
+              <a href="#projects" class="btn btn-primary">
+                <span data-i18n="hero.ctaProjects">Projeleri Aç</span>
+                <svg class="icon icon-sm"><use href="#ic-arrow-right"/></svg>
+              </a>
+              <a href="https://github.com/furkan-izgi" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon-sm"><use href="#ic-github"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://www.linkedin.com/in/furkan-izgi" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon-sm"><use href="#ic-linkedin"/></svg>
+                <span>LinkedIn</span>
+              </a>
+              <a href="mailto:frknizgi.work@gmail.com" class="btn btn-secondary">
+                <svg class="icon icon-sm"><use href="#ic-mail"/></svg>
+                <span data-i18n="hero.ctaEmail">E-posta</span>
+              </a>
             </div>
-        </section>
+          </div>
 
-        <!-- 2. ATS KEYWORD SUMMARY -->
-        <section id="ats" class="cv-section" aria-label="Technical Summary">
-            <header class="section-head">
-                <span class="kicker" data-i18n="ats.kicker">TEKNİK ÖZET</span>
-                <h2 data-i18n="ats.heading">Teknoloji Altyapısı</h2>
-            </header>
-            <div class="ats-grid">
-                <div class="ats-row">
-                    <span class="ats-cat" data-i18n="ats.cat1">Diller</span>
-                    <span class="ats-val" data-i18n="ats.cat1v">C, Gömülü C, Python, Bash, C++ (Temel), C# (Temel)</span>
-                </div>
-                <div class="ats-row">
-                    <span class="ats-cat" data-i18n="ats.cat2">Geliştirici Araçları</span>
-                    <span class="ats-val" data-i18n="ats.cat2v">Git, Gerrit, Jira, Confluence, GDB, objdump, patch yönetimi, tedarikçi koordinasyonu, Agile, yapay zekâ destekli geliştirme</span>
-                </div>
-                <div class="ats-row">
-                    <span class="ats-cat" data-i18n="ats.cat3">Teknolojiler</span>
-                    <span class="ats-val" data-i18n="ats.cat3v">Gömülü Linux, Linux Kernel, BSP, Wi-Fi ve kablosuz ağlar, DHD, Wi-Fi extender teknolojileri, cihaz log analizi</span>
-                </div>
-                <div class="ats-row">
-                    <span class="ats-cat" data-i18n="ats.cat4">Alanlar</span>
-                    <span class="ats-val" data-i18n="ats.cat4v">Embedded Systems, Wireless Networking, Kernel/Userspace/DHD Crash Analysis, Root Cause Analysis, Test Automation, Defense Industry, AI-Assisted Development</span>
-                </div>
-            </div>
-        </section>
+          <div class="hero-meta-bar">
+            <strong data-i18n="hero.metaLoc">Ankara · Taşınmaya Açık</strong>
+            <span class="hero-meta-sep" aria-hidden="true"></span>
+            <strong data-i18n="hero.metaMil">Askerlik: Tamamlandı</strong>
+            <span class="hero-meta-sep" aria-hidden="true"></span>
+            <span data-i18n="hero.metaEdu">Atılım EEM · 3.37/4.00</span>
+            <span class="hero-meta-sep" aria-hidden="true"></span>
+            <span data-i18n="hero.metaLang">YDS 70</span>
+          </div>
+        </div>
 
-        <!-- 3. IMPACT METRICS -->
-        <section class="cv-section" aria-label="Impact Metrics">
-            <header class="section-head">
-                <span class="kicker" data-i18n="impact.kicker">ETKİ METRİKLERİ</span>
-                <h2 data-i18n="impact.heading">Rakamlarla özet</h2>
-            </header>
-            <div class="impact-grid">
-                <div class="impact-card">
-                    <strong data-i18n="impact1.value">Airties</strong>
-                    <span data-i18n="impact1.label">Software Engineer — Gömülü Ar-Ge (aktif rol)</span>
-                </div>
-                <div class="impact-card">
-                    <strong data-i18n="impact2.value">%50</strong>
-                    <span data-i18n="impact2.label">crash analizi ilk inceleme/kök neden süresi azalması</span>
-                </div>
-                <div class="impact-card">
-                    <strong data-i18n="impact3.value">%25</strong>
-                    <span data-i18n="impact3.label">AI destekli geliştirme ve test verimliliği artışı</span>
-                </div>
-                <div class="impact-card">
-                    <strong data-i18n="impact4.value">2+ yıl</strong>
-                    <span data-i18n="impact4.label">toplam gömülü yazılım deneyimi (Airties + TÜBİTAK SAGE)</span>
-                </div>
-                <div class="impact-card">
-                    <strong data-i18n="impact5.value">%100</strong>
-                    <span data-i18n="impact5.label">regresyonsuz patch/kararlılık düzeltmesi teslimi</span>
-                </div>
-                <div class="impact-card">
-                    <strong data-i18n="impact6.value">B2</strong>
-                    <span data-i18n="impact6.label">İngilizce — Upper Intermediate</span>
-                </div>
-            </div>
-        </section>
+        <div class="hero-visual">
+          <img src="assets/hero-workbench.webp" width="1152" height="864" alt="Sıcak masa lambası altında karanlık gömülü sistemler çalışma tezgâhı, siyah mikrodenetleyici kartı, osiloskop probu ve analog dalga izi" fetchpriority="high">
+          <div class="hero-visual-scrim" aria-hidden="true"></div>
+          <div class="hero-photo-caption">
+            <span class="mono" data-i18n="hero.photoTag">LAB</span>
+            <span aria-hidden="true">·</span>
+            <span data-i18n="hero.photoCaption">Gömülü Sistemler &amp; Doğrulama</span>
+          </div>
+        </div>
+      </div>
 
-        <!-- 4. PROFESSIONAL EXPERIENCE -->
-        <section id="experience" class="cv-section" aria-label="Experience">
-            <header class="section-head">
-                <span class="kicker" data-i18n="exp.kicker">DENEYİM</span>
-                <h2 data-i18n="exp.heading">Profesyonel Deneyim</h2>
-            </header>
-            <div class="timeline">
-                <article class="timeline-item current">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <h3>Airties</h3>
-                            <span class="timeline-date" data-i18n="exp0.date">Haziran 2025 – Devam Ediyor</span>
-                        </div>
-                        <p class="timeline-role" data-i18n="exp0.role">Yazılım Mühendisi — Gömülü Ar-Ge</p>
-                        <p class="timeline-desc" data-i18n="exp0.loc">İzmir, Türkiye • Tam zamanlı • Hibrit</p>
-                        <ul class="timeline-list">
-                            <li><span data-i18n="exp0.b1">Userspace Crash Dump analizini otomatikleştiren bir araç geliştirerek ilk inceleme ve kök neden tespit süresini %50 azalttım.</span></li>
-                            <li><span data-i18n="exp0.b2">Claude gibi yapay zekâ araçlarını kodlama, hata ayıklama, log analizi ve test geliştirme süreçlerinde kullanarak problem çözme ve test verimliliğini %25 artırdım.</span></li>
-                            <li><span data-i18n="exp0.b3">Extender cihazlarının BSP, Linux kernel ve userspace katmanlarındaki saha problemlerinin uçtan uca sahipliğini üstlenerek çözüme ulaştırdım.</span></li>
-                            <li><span data-i18n="exp0.b4">Kernel Crash Dump'ları objdump ile analiz edip kök nedenleri belirledim; tedarikçi incelemesi ve entegrasyon öncesinde patch geliştirip doğruladım.</span></li>
-                            <li><span data-i18n="exp0.b5">Broadcom, Capgemini ve AT&amp;T ile tedarikçi iletişiminin sahipliğini üstlenerek logları ve test sonuçlarını analiz edip çözüm süreçlerini koordine ettim.</span></li>
-                            <li><span data-i18n="exp0.b6">İç ekiplerden ve tedarikçilerden gelen patch'leri entegre edip doğrulayarak kararlılık düzeltmelerinin %100 regresyonsuz teslimini sağladım.</span></li>
-                            <li><span data-i18n="exp0.b7">Otomatik testler çalıştıran, görsel ve yazılı raporlar üreten Python tabanlı web + CLI uygulaması <strong>AirTest</strong>'i tasarlayıp geliştirdim.</span></li>
-                            <li><span data-i18n="exp0.b8">Saha senaryolarını yeniden üreten Python ve Bash scriptleri yazarak tekrarlanabilir doğrulama döngüsünü hızlandırdım.</span></li>
-                        </ul>
-                        <div class="tags">
-                            <span>Linux</span><span>Kernel</span><span>BSP</span><span>Userspace</span><span>DHD</span><span>C</span><span>Python</span><span>Bash</span><span>objdump</span><span>Wi-Fi Extender</span><span>AI-Assisted</span>
-                        </div>
-                    </div>
-                </article>
-                <article class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <h3>TÜBİTAK SAGE</h3>
-                            <span class="timeline-date" data-i18n="exp1.date">Şubat 2024 – Haziran 2024</span>
-                        </div>
-                        <p class="timeline-role" data-i18n="exp1.role">TÜBİTAK STAR — Gömülü Yazılım Geliştirici</p>
-                        <p class="timeline-desc" data-i18n="exp1.loc">Ankara, Türkiye • Ofiste • Yarı Zamanlı</p>
-                        <ul class="timeline-list">
-                            <li><span data-i18n="exp1.b1">Savunma sanayi donanımları için geliştirilen GUI tabanlı test uygulamalarını WinForms C# ve Visual C++ kullanarak güncelledim.</span></li>
-                            <li><span data-i18n="exp1.b2">Donanım seviyesindeki test kapsamını ve doğrulama yeteneklerini genişleten ek bir test uygulamasını sıfırdan geliştirdim.</span></li>
-                        </ul>
-                        <div class="tags"><span>C#</span><span>WinForms</span><span>Visual C++</span><span>Test</span></div>
-                    </div>
-                </article>
-                <article class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <h3>TÜBİTAK SAGE</h3>
-                            <span class="timeline-date" data-i18n="exp2.date">Temmuz 2023 – Ocak 2024</span>
-                        </div>
-                        <p class="timeline-role" data-i18n="exp2.role">Gömülü Yazılım Geliştirici</p>
-                        <p class="timeline-desc" data-i18n="exp2.loc">Ankara, Türkiye • Ofiste • Uzun Dönem Stajyer</p>
-                        <ul class="timeline-list">
-                            <li><span data-i18n="exp2.b1">Bir NVRAM sürücüsüne breakpoint ve watchpoint ekleyerek FreeBSD ve VxWorks altındaki çalışma akışını analiz edip hata ayıklama çalışmaları yürüttüm.</span></li>
-                            <li><span data-i18n="exp2.b2">DMA, bellek işlemleri, cihaz sürücüleri ve düşük seviyeli sistem davranışı konularında uygulamalı deneyim kazandım.</span></li>
-                        </ul>
-                        <div class="tags"><span>C</span><span>FreeBSD</span><span>VxWorks</span><span>NVRAM</span><span>Debug</span></div>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- 5. SELECTED ENGINEERING PROJECTS -->
-        <section id="projects" class="projects" aria-labelledby="proj-title">
-            <header class="section-head">
-                <span class="kicker" data-i18n="proj.kicker">SEÇME PROJELER</span>
-                <h2 id="proj-title" data-i18n="proj.heading">Mühendislik projeleri</h2>
-                <p data-i18n="proj.sub">Projelerin kaynak kodlarını bağlantıya tıklayarak inceleyebilirsiniz.</p>
-            </header>
-            <div class="proj-grid">
-                <article class="proj-card">
-                    <div class="proj-meta"><span data-i18n="proj.meta1">TEST AUTOMATION</span><i class="fas fa-robot"></i></div>
-                    <h3 data-i18n="proj1.title">AirTest</h3>
-                    <div class="proj-detail">
-                        <p class="proj-problem"><span data-i18n="proj.problemLabel">Problem:</span> <span data-i18n="proj1.problem">Ağ extender cihazlarında sahadaki hataların analizi ve otomasyonu.</span></p>
-                        <p class="proj-solution"><span data-i18n="proj.solutionLabel">Çözüm:</span> <span data-i18n="proj1.solution">AT&amp;T için üretilen extender cihazlarda saha koşullarında hataları yeniden üretmek, senaryo tabanlı testler çalıştırmak ve sonuçları görsel/yazılı raporlamak için geliştirilen Python tabanlı web + CLI yazılımı.</span></p>
-                    </div>
-                    <div class="tags"><span>Python</span><span>Web</span><span>CLI</span><span>Automation</span></div>
-                </article>
-                <article class="proj-card">
-                    <div class="proj-meta"><span data-i18n="proj.meta2">EMBEDDED DRIVERS</span><i class="fas fa-microchip"></i></div>
-                    <h3 data-i18n="proj2.title">STM32 HAL Sensör Sürücüleri</h3>
-                    <div class="proj-detail">
-                        <p class="proj-problem"><span data-i18n="proj.problemLabel">Problem:</span> <span data-i18n="proj2.problem">IMU, Basınç ve Ortam Işığı sensörlerinin modüler biçimde okunması.</span></p>
-                        <p class="proj-solution"><span data-i18n="proj.solutionLabel">Çözüm:</span> <span data-i18n="proj2.solution">Başlatma, kalibrasyon, veri toplama ve kompanzasyon hesaplamalarını kapsayan modüler I2C/SPI tabanlı C sürücü kütüphaneleri.</span></p>
-                    </div>
-                    <div class="tags"><span>C</span><span>STM32</span><span>I2C/SPI</span><span>HAL</span></div>
-                    <div class="proj-links">
-                        <a href="https://github.com/furkan-izgi/BMP280_STM32_Driver" class="proj-chip" target="_blank" rel="noopener noreferrer">BMP280<i class="fas fa-arrow-right"></i></a>
-                        <a href="https://github.com/furkan-izgi/MPU6050_STM32_Driver" class="proj-chip" target="_blank" rel="noopener noreferrer">MPU6050<i class="fas fa-arrow-right"></i></a>
-                        <a href="https://github.com/furkan-izgi/BH1750_STM32_Driver" class="proj-chip" target="_blank" rel="noopener noreferrer">BH1750<i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </article>
-                <article class="proj-card">
-                    <div class="proj-meta"><span data-i18n="proj.meta3">DATA ACQUISITION</span><i class="fas fa-chart-bar"></i></div>
-                    <h3 data-i18n="proj3.title">LabView Sensör Uygulaması</h3>
-                    <div class="proj-detail">
-                        <p class="proj-problem"><span data-i18n="proj.problemLabel">Problem:</span> <span data-i18n="proj3.problem">Sensör verilerinin gerçek zamanlı işlenmesi ve raporlanması.</span></p>
-                        <p class="proj-solution"><span data-i18n="proj.solutionLabel">Çözüm:</span> <span data-i18n="proj3.solution">HC-SR04 ultrasonik sensöründen gelen gerçek zamanlı veriyi işleyen, grafik arayüzde gösteren ve tek tıkla Excel'e aktaran görsel veri kaydı ve izleme sistemi.</span></p>
-                    </div>
-                    <div class="tags"><span>LabView</span><span>Sensor</span><span>UI</span></div>
-                    <a href="https://github.com/furkan-izgi/NI-LabView-Examples/tree/main/Read%20HC-SR04" class="proj-link" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.view">Kaynak Kodu İncele</span><i class="fas fa-arrow-right"></i></a>
-                </article>
-                <article class="proj-card">
-                    <div class="proj-meta"><span data-i18n="proj.meta4">COMPUTER VISION</span><i class="fas fa-eye"></i></div>
-                    <h3 data-i18n="proj4.title">OpenCV Çalışmaları</h3>
-                    <div class="proj-detail">
-                        <p class="proj-problem"><span data-i18n="proj.problemLabel">Problem:</span> <span data-i18n="proj4.problem">Görüntü işleme ve analiz süreçlerinde pratik.</span></p>
-                        <p class="proj-solution"><span data-i18n="proj.solutionLabel">Çözüm:</span> <span data-i18n="proj4.solution">Python ve OpenCV kütüphanesi ile geliştirilmiş görüntü işleme projeleri.</span></p>
-                    </div>
-                    <div class="tags"><span>Python</span><span>OpenCV</span><span>Image Processing</span></div>
-                    <a href="https://github.com/furkan-izgi/OpenCV-python-calismalari" class="proj-link" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.view">Kaynak Kodu İncele</span><i class="fas fa-arrow-right"></i></a>
-                </article>
-            </div>
-        </section>
-
-        <!-- 6. EDUCATION & PROOF -->
-        <section id="education" class="cv-section" aria-label="Education">
-            <header class="section-head">
-                <span class="kicker" data-i18n="edu.kicker">EĞİTİM</span>
-                <h2 data-i18n="edu.heading">Akademik Geçmiş</h2>
-            </header>
-            <div class="timeline">
-                <article class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <h3 data-i18n="edu.name">Atılım Üniversitesi</h3>
-                            <span class="timeline-date">2020 – 2024</span>
-                        </div>
-                        <p class="timeline-role" data-i18n="edu1.dept">Elektrik-Elektronik Mühendisliği (Lisans)</p>
-                        <p class="timeline-desc" data-i18n="edu1.desc"><strong>GNO:</strong> 3.37 / 4.00 (Tam Burslu) <br> Gömülü sistemler ağırlıklı müfredat. TEKNOFEST Efficiency Challenge finalisti (Atev22) ve 2 Lisans Araştırma Projesi.</p>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- 7. CERTIFICATES PREVIEW -->
-        <section class="cv-section" aria-label="Certificates Preview">
-            <header class="section-head">
-                <span class="kicker" data-i18n="prevcerts.kicker">SERTİFİKALAR</span>
-                <h2 data-i18n="prevcerts.heading">Öne çıkan sertifikalar</h2>
-            </header>
-            <div class="prevcerts-grid">
-                <div class="prevcert-item">
-                    <i class="fas fa-code"></i>
-                    <span data-i18n="prevcert1.name">C Programlama Dili</span>
-                    <span class="prevcert-org">BTK Akademi • 2024</span>
-                </div>
-                <div class="prevcert-item">
-                    <i class="fas fa-plus"></i>
-                    <span data-i18n="prevcert2.name">C++ Temelleri</span>
-                    <span class="prevcert-org">Udemy • 2023</span>
-                </div>
-                <div class="prevcert-item">
-                    <i class="fab fa-python"></i>
-                    <span data-i18n="prevcert3.name">Python Programlama</span>
-                    <span class="prevcert-org">BTK Akademi • 2022</span>
-                </div>
-                <div class="prevcert-item">
-                    <i class="fab fa-git-alt"></i>
-                    <span data-i18n="prevcert4.name">Git ve GitHub</span>
-                    <span class="prevcert-org">BTK Akademi • 2022</span>
-                </div>
-                <div class="prevcert-item">
-                    <i class="fas fa-chart-line"></i>
-                    <span data-i18n="prevcert5.name">MATLAB Onramp</span>
-                    <span class="prevcert-org">MathWorks • 2024</span>
-                </div>
-                <div class="prevcert-item">
-                    <i class="fas fa-project-diagram"></i>
-                    <span data-i18n="prevcert6.name">Simulink Onramp</span>
-                    <span class="prevcert-org">MathWorks • 2024</span>
-                </div>
-            </div>
-            <a href="certificates.html" class="prevcerts-all">
-                <span data-i18n="prevcerts.viewall">Tümünü Görüntüle (16)</span>
-                <i class="fas fa-arrow-right"></i>
-            </a>
-        </section>
-
-        <!-- 8. CONTACT / INTERVIEW CTA -->
-        <section id="contact" class="contact" aria-label="Contact">
+      <!-- 4-Module Quick Strip -->
+      <div class="summary-strip" aria-label="Öne çıkan başlıklar">
+        <a href="#experience" class="strip-tile">
+          <div class="strip-head">
             <div>
-                <span class="kicker" data-i18n="contact.kicker">İLETİŞİM</span>
-                <h2 data-i18n="contact.heading">Embedded software, BSP, Linux veya wireless odaklı roller için görüşelim.</h2>
-                <p data-i18n="contact.sub">Software Engineer pozisyonları, Embedded Systems/BSP/kernel geliştirme odaklı işler veya proje görüşmeleri için mail ya da LinkedIn üzerinden iletişime geçebilirsiniz.</p>
+              <h2 class="strip-title">Airties</h2>
+              <p class="strip-sub" data-i18n="strip.airtiesDate">Haz 2025 – Eyl 2026</p>
             </div>
-            <div class="contact-actions">
-                <a id="cal-link" href="#" class="btn btn-warm" target="_blank" rel="noopener noreferrer"><i class="fas fa-calendar-check"></i><span data-i18n="btn.schedule">Görüşme Planla</span></a>
-                <a href="https://linkedin.com/in/furkan-izgi" class="btn btn-outline" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i><span data-i18n="btn.linkedin">LinkedIn</span></a>
-                <a href="certificates.html" class="btn btn-ghost"><i class="fas fa-certificate"></i><span data-i18n="btn.certs">Sertifikalar</span></a>
-            </div>
-        </section>
-    </main>
+            <svg class="icon strip-arrow"><use href="#ic-arrow-up-right"/></svg>
+          </div>
+          <div class="strip-foot">
+            <span class="chip">Linux</span>
+            <span class="chip">EasyMesh</span>
+            <span class="chip">AirTest</span>
+            <span class="chip chip-amber" data-i18n="strip.airtiesStat">%50 hızlı RCA</span>
+          </div>
+        </a>
 
-    <script src="js/i18n.js"></script>
+        <a href="#experience" class="strip-tile">
+          <div class="strip-head">
+            <div>
+              <h2 class="strip-title">TÜBİTAK SAGE</h2>
+              <p class="strip-sub" data-i18n="strip.sageDate">2023 – 2024 · STAR &amp; Staj</p>
+            </div>
+            <svg class="icon strip-arrow"><use href="#ic-arrow-up-right"/></svg>
+          </div>
+          <div class="strip-foot">
+            <span class="chip">FreeBSD</span>
+            <span class="chip">VxWorks</span>
+            <span class="chip">C#</span>
+          </div>
+          <svg class="icon icon-lg strip-motif strip-motif-muted" style="width:30px;height:30px" aria-hidden="true"><use href="#ic-terminal"/></svg>
+        </a>
+
+        <a href="#proj-stm32" class="strip-tile">
+          <div class="strip-head">
+            <div>
+              <h2 class="strip-title">STM32 HAL</h2>
+              <p class="strip-sub" data-i18n="strip.stm32Sub">BMP280 · MPU6050 · BH1750</p>
+            </div>
+            <svg class="icon strip-arrow"><use href="#ic-arrow-up-right"/></svg>
+          </div>
+          <div class="strip-foot">
+            <span class="chip chip-sage">CI PASS</span>
+            <span class="chip" data-i18n="strip.stm32Live">Wokwi Canlı</span>
+          </div>
+          <svg class="icon icon-lg strip-motif strip-motif-muted" style="width:30px;height:30px" aria-hidden="true"><use href="#ic-chip"/></svg>
+        </a>
+
+        <a href="certificates.html" class="strip-tile">
+          <div class="strip-head">
+            <div>
+              <h2 class="strip-title" data-i18n="strip.archiveTitle">Atev22 &amp; Arşiv</h2>
+              <p class="strip-sub" data-i18n="strip.archiveSub">TEKNOFEST Finalist</p>
+            </div>
+            <svg class="icon strip-arrow"><use href="#ic-arrow-up-right"/></svg>
+          </div>
+          <div class="strip-foot">
+            <span class="chip" data-i18n="strip.archiveMeta">16 Sertifika · 8+ Kurum</span>
+          </div>
+          <svg class="icon icon-lg strip-motif strip-motif-muted" style="width:28px;height:28px" aria-hidden="true"><use href="#ic-award"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Selected Work -->
+    <section id="projects" class="section" aria-labelledby="projects-heading">
+      <div class="section-bar">
+        <div>
+          <h2 id="projects-heading" class="section-title"><span data-i18n="projects.titlePrefix">Seçme</span> <span class="serif-it" data-i18n="projects.titleItalic">Çalışmalar</span></h2>
+          <p class="section-desc" data-i18n="projects.desc">Gerçek PCB/3D render karşılaştırması, tarayıcıda çalışan STM32 Wokwi simülasyonları ve anonimleştirilmiş vaka özetleri.</p>
+        </div>
+
+        <div class="filter-group" role="group" aria-label="Proje filtresi">
+          <button type="button" class="filter-pill active" data-proj-filter="all" aria-pressed="true" data-i18n="filter.all">Tümü</button>
+          <button type="button" class="filter-pill" data-proj-filter="embedded" aria-pressed="false" data-i18n="filter.embedded">Gömülü</button>
+          <button type="button" class="filter-pill" data-proj-filter="automation" aria-pressed="false" data-i18n="filter.automation">Otomasyon</button>
+          <button type="button" class="filter-pill" data-proj-filter="hardware" aria-pressed="false" data-i18n="filter.hardware">Donanım</button>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Atev22 PCB Slider Card -->
+        <article id="proj-atev22" class="project-card project-wide" data-proj-cat="hardware embedded">
+          <div class="project-media">
+            <div class="pcb-compare" id="pcb-compare" style="--split: 50%">
+              <img class="pcb-img-render" src="assets/atev22-top-render.webp" width="1280" height="878" alt="Atev22 telemetri PCB 3D CAD render görünümü" loading="lazy">
+              <div class="pcb-top-layer">
+                <img class="pcb-img-real" src="assets/atev22-top-pcb.webp" width="1280" height="878" alt="Atev22 üretilmiş gerçek PCB fotoğrafı (Furkan İzgi ipek baskı adı görünür)" loading="lazy">
+              </div>
+              <div class="pcb-divider" aria-hidden="true"></div>
+              <div class="pcb-handle" aria-hidden="true">
+                <svg class="icon"><use href="#ic-swap"/></svg>
+              </div>
+              <span class="pcb-badge pcb-badge-left" data-i18n="proj.atev.badgeReal">Gerçek PCB</span>
+              <span class="pcb-badge pcb-badge-right" data-i18n="proj.atev.badgeRender">3D Render</span>
+              <input class="pcb-range" type="range" min="0" max="100" value="50" data-i18n-aria="proj.atev.sliderAria" aria-label="Gerçek PCB ve 3D render karşılaştırma sürgüsü">
+              <div class="pcb-side-toggle" role="group" aria-label="PCB yüzü">
+                <button type="button" class="pcb-side-btn active" data-side="top" aria-pressed="true" data-i18n="proj.atev.top">Üst Yüz</button>
+                <button type="button" class="pcb-side-btn" data-side="bottom" aria-pressed="false" data-i18n="proj.atev.bottom">Alt Yüz</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-body">
+            <h3 class="project-title" data-i18n="proj.atev.title">Atev22 PCB &amp; Telemetri</h3>
+            <p class="project-text" data-i18n="proj.atev.desc">TEKNOFEST-TÜBİTAK Efficiency Challenge finalist aracının Arduino Mega tabanlı telemetri ve röle yönetim kartı; HMI, sensör entegrasyonu ve pist doğrulaması.</p>
+            <div class="project-tags">
+              <span class="chip" data-i18n="proj.atev.tagFinalist">TEKNOFEST Finalist</span>
+              <span class="chip">HMI</span>
+              <span class="chip">LoRa · RTC · SPI</span>
+              <span class="chip" data-i18n="proj.atev.tagHardware">Donanım</span>
+            </div>
+            <div class="project-actions">
+              <a href="https://github.com/furkan-izgi/Atev22PCB" class="text-link text-link-amber" target="_blank" rel="noopener noreferrer">
+                <span>GitHub</span>
+                <svg class="icon icon-sm"><use href="#ic-arrow-up-right"/></svg>
+              </a>
+              <button type="button" class="text-link" data-case="atev22" style="background:none;border:0;padding:0">
+                <span data-i18n="proj.atev.details">Detayları Gör</span>
+                <svg class="icon icon-sm"><use href="#ic-arrow-right"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- STM32 HAL Drivers Card -->
+        <article id="proj-stm32" class="project-card project-half" data-proj-cat="embedded hardware">
+          <div class="project-media project-photo-frame">
+            <img src="assets/card-stm32.webp" width="960" height="720" alt="Mikrodenetleyici geliştirme kartı ve 3 I2C sensör modülü (basınç, IMU, ortam ışığı) makro fotoğrafı" loading="lazy">
+            <div class="project-photo-scrim" aria-hidden="true"></div>
+            <span class="chip chip-sage" style="position:absolute;top:0.75rem;right:0.75rem;background:rgba(13,12,11,0.82);backdrop-filter:blur(8px)">CI PASS</span>
+            <span class="project-media-caption">I2C · 0x76 / 0x68 / 0x23</span>
+          </div>
+
+          <div class="project-body">
+            <h3 class="project-title" data-i18n="proj.stm32.title">STM32 HAL Sürücüleri</h3>
+            <p class="project-text" data-i18n="proj.stm32.desc">I2C/SPI haberleşme, kalibrasyon, sabit noktalı kompanzasyon ve kesme tabanlı okuma yöneten 3 modüler C11 sürücü kütüphanesi; yeşil CI ve 3 canlı Wokwi simülasyonu.</p>
+            <div class="project-tags">
+              <span class="chip">BMP280</span>
+              <span class="chip">MPU6050</span>
+              <span class="chip">BH1750</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn btn-amber-outline" data-open-wokwi="bmp280">
+                <span data-i18n="proj.stm32.wokwi">Wokwi Canlı</span>
+                <svg class="icon icon-sm"><use href="#ic-arrow-up-right"/></svg>
+              </button>
+              <button type="button" class="text-link" data-case="stm32" style="background:none;border:0;padding:0">
+                <span>GitHub / Detay</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- AirTest & Crash RCA Card -->
+        <article id="proj-airtest" class="project-card project-half" data-proj-cat="automation embedded">
+          <div class="project-media project-photo-frame">
+            <img src="assets/card-airtest.webp" width="960" height="720" alt="Gömülü Linux RF/Wi-Fi koruma kapaklı devre kartı, pirinç SMA anten konnektörü ve UART hata ayıklama kablosu makro fotoğrafı" loading="lazy">
+            <div class="project-photo-scrim" aria-hidden="true"></div>
+            <span class="chip chip-amber" style="position:absolute;top:0.75rem;right:0.75rem;background:rgba(13,12,11,0.82);backdrop-filter:blur(8px)">%50 hızlı RCA</span>
+            <span class="project-media-caption" data-i18n="proj.airtest.internal">Kurum İçi Proje</span>
+          </div>
+
+          <div class="project-body">
+            <h3 class="project-title" data-i18n="proj.airtest.title">AirTest &amp; Crash RCA</h3>
+            <p class="project-text" data-i18n="proj.airtest.desc">Airties Wi-Fi extender ürünlerinde saha senaryolarını yeniden üreten Python web/CLI test platformu (AirTest) ve userspace crash dump triage otomasyonu.</p>
+            <div class="pipe-inline" aria-label="Crash analiz akışı: Log, objdump, Patch, Rapor">
+              <span data-i18n="proj.airtest.pipe1">Log</span>
+              <span aria-hidden="true">→</span>
+              <strong data-i18n="proj.airtest.pipe2">objdump</strong>
+              <span aria-hidden="true">→</span>
+              <span data-i18n="proj.airtest.pipe3">Patch</span>
+              <span aria-hidden="true">→</span>
+              <span data-i18n="proj.airtest.pipe4">Rapor</span>
+            </div>
+            <div class="project-tags">
+              <span class="chip">Python</span>
+              <span class="chip">Web / CLI</span>
+              <span class="chip">GDB / objdump</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="text-link text-link-amber" data-case="airtest" style="background:none;border:0;padding:0">
+                <span data-i18n="proj.airtest.case">Vaka Özeti</span>
+                <svg class="icon icon-sm"><use href="#ic-arrow-right"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- TÜBİTAK SAGE Card -->
+        <article id="proj-sage" class="project-card project-full" data-proj-cat="embedded hardware automation">
+          <div class="project-body" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem 2rem;align-items:center">
+            <div>
+              <h3 class="project-title" data-i18n="proj.sage.title">NVRAM Debugging &amp; Güç Kartı Test GUI</h3>
+              <p class="project-text" style="margin-top:0.45rem" data-i18n="proj.sage.desc">TÜBİTAK SAGE bünyesinde FreeBSD/VxWorks NVRAM sürücüsü üzerinde düşük seviyeli DMA/hata ayıklama ve savunma güç kartları için C# / Visual C++ doğrulama yazılımları.</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.85rem">
+              <div class="project-tags">
+                <span class="chip">FreeBSD</span>
+                <span class="chip">VxWorks</span>
+                <span class="chip">DMA</span>
+                <span class="chip">C# WinForms</span>
+                <span class="chip">Visual C++</span>
+                <span class="chip" data-i18n="proj.sage.tagDefense">Savunma Test</span>
+              </div>
+              <button type="button" class="text-link text-link-amber" data-case="sage" style="background:none;border:0;padding:0">
+                <span data-i18n="proj.sage.case">Vaka Özeti</span>
+                <svg class="icon icon-sm"><use href="#ic-arrow-right"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Experience Timeline & Technical Stack -->
+    <section id="experience" class="section" aria-label="Deneyim ve teknik yetkinlikler">
+      <div class="lower-split">
+        <div class="panel-card">
+          <div class="panel-head">
+            <h2 class="panel-title"><span data-i18n="exp.titlePrefix">Deneyim</span> <span class="serif-it" data-i18n="exp.titleItalic">Çizelgesi</span></h2>
+            <span class="panel-meta" data-i18n="exp.summary">15 ay tam zamanlı · 12 ay savunma</span>
+          </div>
+
+          <div class="timeline">
+            <div class="timeline-row">
+              <div class="timeline-date-col">
+                <span class="timeline-date" data-i18n="exp.airties.date">Haz 2025 – Eyl 2026</span>
+                <span class="timeline-dur" data-i18n="exp.airties.dur">15 ay</span>
+              </div>
+              <div class="timeline-track" aria-hidden="true"><span class="timeline-dot"></span></div>
+              <div class="timeline-content">
+                <div class="timeline-head">
+                  <h3 class="timeline-org">Airties</h3>
+                  <span class="timeline-loc" data-i18n="exp.airties.loc">İzmir · Tam Zamanlı · Hibrit</span>
+                </div>
+                <p class="timeline-role" data-i18n="exp.airties.role">Yazılım Mühendisi (Gömülü Ar-Ge)</p>
+                <div class="timeline-chips">
+                  <span class="chip chip-core">hostapd</span>
+                  <span class="chip chip-core">EasyMesh</span>
+                  <span class="chip">acsd</span>
+                  <span class="chip chip-core">GDB / objdump</span>
+                  <span class="chip">AirTest</span>
+                  <span class="chip chip-amber" data-i18n="strip.airtiesStat">%50 hızlı RCA</span>
+                </div>
+                <ul class="timeline-detail-list">
+                  <li data-i18n="exp.airties.b1">hostapd, EasyMesh, acsd ve Broadcom sürücü C kod tabanında IEEE 802.11 ve L2/L3 saha hatalarının kök nedenini analiz edip patch önerileri ürettim.</li>
+                  <li data-i18n="exp.airties.b2">Userspace crash dump analizini otomatikleştiren araçla ilk inceleme ve RCA süresini %50 kısalttım.</li>
+                  <li data-i18n="exp.airties.b3">Kernel crash dump’larını objdump/GDB ile inceleyip assembly–C eşleştirmesi yaptım; Broadcom ile teknik koordinasyon ve regresyon doğrulama yürüttüm.</li>
+                  <li data-i18n="exp.airties.b4">Saha senaryolarını simüle edip raporlayan Python tabanlı web/CLI test platformu AirTest’i geliştirdim; Gerrit code review süreçlerine katkı verdim ve 1 yıl aktif Claude Code kullandım.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="timeline-row">
+              <div class="timeline-date-col">
+                <span class="timeline-date" data-i18n="exp.sage.date">Tem 2023 – Haz 2024</span>
+                <span class="timeline-dur" data-i18n="exp.sage.dur">12 ay toplam</span>
+              </div>
+              <div class="timeline-track" aria-hidden="true"><span class="timeline-dot"></span></div>
+              <div class="timeline-content">
+                <div class="timeline-head">
+                  <h3 class="timeline-org">TÜBİTAK SAGE</h3>
+                  <span class="timeline-loc" data-i18n="exp.sage.loc">Ankara · Ofiste</span>
+                </div>
+
+                <div class="timeline-subrole" style="margin-top:0.55rem;padding-top:0.55rem">
+                  <div class="timeline-subrole-head">
+                    <h4 class="timeline-subrole-title" data-i18n="exp.star.title">TÜBİTAK STAR · Yarı Zamanlı</h4>
+                    <span class="timeline-subrole-date" data-i18n="exp.star.date">Şub 2024 – Haz 2024</span>
+                  </div>
+                  <div class="timeline-chips" style="margin-top:0.4rem">
+                    <span class="chip">WinForms C#</span>
+                    <span class="chip">Visual C++</span>
+                  </div>
+                  <ul class="timeline-detail-list">
+                    <li data-i18n="exp.star.b1">Savunma güç kartları için mevcut WinForms C# ve Visual C++ GUI test uygulamalarını güncelledim ve yeni bir kart için sıfırdan doğrulama uygulaması geliştirdim.</li>
+                  </ul>
+                </div>
+
+                <div class="timeline-subrole">
+                  <div class="timeline-subrole-head">
+                    <h4 class="timeline-subrole-title" data-i18n="exp.intern.title">Uzun Dönem Stajyer</h4>
+                    <span class="timeline-subrole-date" data-i18n="exp.intern.date">Tem 2023 – Oca 2024</span>
+                  </div>
+                  <div class="timeline-chips" style="margin-top:0.4rem">
+                    <span class="chip chip-core">FreeBSD</span>
+                    <span class="chip chip-core">VxWorks</span>
+                    <span class="chip">NVRAM</span>
+                    <span class="chip">DMA</span>
+                  </div>
+                  <ul class="timeline-detail-list">
+                    <li data-i18n="exp.intern.b1">FreeBSD ve VxWorks altındaki NVRAM sürücüsünü breakpoint/watchpoint ile izleyip DMA transferleri ve bellek erişimlerini hedef donanımda doğruladım.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-row">
+              <div class="timeline-date-col">
+                <span class="timeline-date" data-i18n="exp.edu.date">2020 – 2024</span>
+                <span class="timeline-dur" style="color:var(--subtle);background:rgba(244,236,224,0.05);border-color:var(--border)" data-i18n="exp.edu.dur">4 yıl</span>
+              </div>
+              <div class="timeline-track" aria-hidden="true"><span class="timeline-dot timeline-dot-muted"></span></div>
+              <div class="timeline-content">
+                <div class="timeline-head">
+                  <h3 class="timeline-org" data-i18n="exp.edu.org">Atılım Üniversitesi</h3>
+                  <span class="timeline-loc" data-i18n="exp.edu.loc">Ankara · Tam Burslu</span>
+                </div>
+                <p class="timeline-role" style="margin-bottom:0.25rem" data-i18n="exp.edu.role">Elektrik-Elektronik Mühendisliği (Lisans) · %100 İngilizce</p>
+                <p class="mono" style="margin:0;font-size:0.75rem;color:var(--amber)" data-i18n="exp.edu.gpa">GNO 3.37 / 4.00 · LAP I (IQRF RF) · LAP II (Plazma ML)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head">
+            <h2 class="panel-title"><span data-i18n="stack.titlePrefix">Teknik</span> <span class="serif-it" data-i18n="stack.titleItalic">Yığın</span></h2>
+            <div class="stack-legend" aria-label="Etiket anlamı">
+              <span class="legend-item"><span class="legend-dot" aria-hidden="true"></span><span data-i18n="stack.legendCore">Günlük / Çekirdek</span></span>
+              <span class="legend-item"><span class="legend-dot legend-dot-muted" aria-hidden="true"></span><span data-i18n="stack.legendOther">İlgili / Araç</span></span>
+            </div>
+          </div>
+
+          <div class="stack-rows">
+            <div class="stack-row">
+              <div class="stack-cat-head">
+                <svg class="icon icon-sm"><use href="#ic-code"/></svg>
+                <h3 class="stack-cat" data-i18n="stack.c1.title">Programlama</h3>
+              </div>
+              <div class="stack-chip-list">
+                <span class="chip chip-core">C</span>
+                <span class="chip chip-core">Gömülü C</span>
+                <span class="chip chip-core">Python</span>
+                <span class="chip">Bash</span>
+                <span class="chip">C++</span>
+                <span class="chip">C# (WinForms)</span>
+              </div>
+            </div>
+
+            <div class="stack-row">
+              <div class="stack-cat-head">
+                <svg class="icon icon-sm"><use href="#ic-chip"/></svg>
+                <h3 class="stack-cat" data-i18n="stack.c2.title">Gömülü &amp; RTOS</h3>
+              </div>
+              <div class="stack-chip-list">
+                <span class="chip chip-core">Gömülü Linux</span>
+                <span class="chip chip-core">Linux Kernel / BSP</span>
+                <span class="chip chip-core">VxWorks</span>
+                <span class="chip chip-core">FreeBSD</span>
+                <span class="chip chip-core">STM32 HAL</span>
+                <span class="chip">DMA</span>
+                <span class="chip">I2C / SPI</span>
+              </div>
+            </div>
+
+            <div class="stack-row">
+              <div class="stack-cat-head">
+                <svg class="icon icon-sm"><use href="#ic-wifi"/></svg>
+                <h3 class="stack-cat" data-i18n="stack.c3.title">Ağ &amp; Kablosuz</h3>
+              </div>
+              <div class="stack-chip-list">
+                <span class="chip chip-core">IEEE 802.11</span>
+                <span class="chip chip-core">EasyMesh</span>
+                <span class="chip chip-core">hostapd</span>
+                <span class="chip">acsd</span>
+                <span class="chip">L2 / L3</span>
+                <span class="chip">Log Analizi</span>
+              </div>
+            </div>
+
+            <div class="stack-row">
+              <div class="stack-cat-head">
+                <svg class="icon icon-sm"><use href="#ic-terminal"/></svg>
+                <h3 class="stack-cat" data-i18n="stack.c4.title">Hata Ayıklama &amp; Test</h3>
+              </div>
+              <div class="stack-chip-list">
+                <span class="chip chip-core">GDB</span>
+                <span class="chip chip-core">objdump</span>
+                <span class="chip chip-core">Crash Dump / RCA</span>
+                <span class="chip">AirTest</span>
+                <span class="chip">Regresyon</span>
+              </div>
+            </div>
+
+            <div class="stack-row">
+              <div class="stack-cat-head">
+                <svg class="icon icon-sm"><use href="#ic-wrench"/></svg>
+                <h3 class="stack-cat" data-i18n="stack.c5.title">Araçlar &amp; Süreçler</h3>
+              </div>
+              <div class="stack-chip-list">
+                <span class="chip chip-core">Git</span>
+                <span class="chip chip-core">Gerrit</span>
+                <span class="chip">Jira</span>
+                <span class="chip">Confluence</span>
+                <span class="chip" data-i18n="stack.extra1">Patch Yönetimi</span>
+                <span class="chip" data-i18n="stack.extra2">Vendor Koordinasyonu</span>
+                <span class="chip" data-i18n="stack.extra3">Agile</span>
+                <span class="chip" data-i18n="stack.extra4">Claude Code (1 yıl)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="facts-grid" aria-label="Profil bilgileri">
+            <div class="fact-box">
+              <span class="fact-label" data-i18n="stack.factStatusLabel">Durum</span>
+              <span class="fact-value fact-value-sage" data-i18n="stack.factStatusVal">İş Tekliflerine Açık</span>
+            </div>
+            <div class="fact-box">
+              <span class="fact-label" data-i18n="stack.factLocLabel">Konum</span>
+              <span class="fact-value" data-i18n="stack.factLocVal">Ankara · Taşınmaya Açık</span>
+            </div>
+            <div class="fact-box">
+              <span class="fact-label" data-i18n="stack.factMilLabel">Askerlik</span>
+              <span class="fact-value" data-i18n="stack.factMilVal">Tamamlandı</span>
+            </div>
+            <div class="fact-box">
+              <span class="fact-label" data-i18n="stack.factLangLabel">İngilizce</span>
+              <span class="fact-value" data-i18n="stack.factLangVal">B2 · YDS 70 / 100</span>
+            </div>
+          </div>
+
+          <div class="cert-teaser">
+            <a href="certificates.html" class="cert-teaser-link">
+              <div class="cert-teaser-left">
+                <div class="cert-mini-strip" aria-hidden="true">
+                  <img src="assets/cert-1-2024.webp" width="44" height="31" alt="" loading="lazy">
+                  <img src="assets/cert-6-2024.webp" width="44" height="31" alt="" loading="lazy">
+                  <img src="assets/cert-11-2022.webp" width="44" height="31" alt="" loading="lazy">
+                </div>
+                <div>
+                  <span class="cert-teaser-title" data-i18n="stack.certsTitle">16 Sertifika · 8+ Kurum</span>
+                  <span class="cert-teaser-sub" data-i18n="stack.certsSub">BTK · MathWorks · TÜBİTAK SAGE · TEKNOFEST</span>
+                </div>
+              </div>
+              <span class="cert-teaser-cta">
+                <span data-i18n="stack.certsCta">Tümünü Gör</span>
+                <svg class="icon icon-sm"><use href="#ic-arrow-right"/></svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Undergraduate Research -->
+    <section id="research" class="section" aria-labelledby="research-heading">
+      <div class="section-bar">
+        <h2 id="research-heading" class="section-title"><span data-i18n="research.titlePrefix">Lisans</span> <span class="serif-it" data-i18n="research.titleItalic">Araştırmaları</span></h2>
+      </div>
+      <div class="research-grid">
+        <article class="research-card">
+          <span class="research-meta" data-i18n="research.lap1.meta">LAP I · RF &amp; Yayılım</span>
+          <h3 data-i18n="research.lap1.title">Kentsel, Yarı Kırsal ve Kırsal Ortamlarda IQRF Ağları için Yayılım Ölçümleri</h3>
+          <p data-i18n="research.lap1.desc">Farklı çevre koşullarında kablosuz sinyal yayılımı ve bağlantı güvenilirliği için saha ölçüm kampanyası ve veri analizi.</p>
+        </article>
+        <article class="research-card">
+          <span class="research-meta" data-i18n="research.lap2.meta">LAP II · Makine Öğrenmesi</span>
+          <h3 data-i18n="research.lap2.title">Plazma Spektroskopisi Spektrumlarının Makine Öğrenmesi ile Sınıflandırılması</h3>
+          <p data-i18n="research.lap2.desc">Deneysel optik spektrum verilerinin ön işlenmesi ve sınıflandırma modelleriyle otomatik tanımlanması.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section" aria-labelledby="contact-heading">
+      <div class="contact-panel">
+        <div class="contact-copy">
+          <h2 id="contact-heading" class="contact-title"><span data-i18n="contact.titlePrefix">Birlikte çalışmak veya</span> <span class="serif-it" data-i18n="contact.titleItalic">tanışmak için.</span></h2>
+          <p class="contact-sub" data-i18n="contact.sub">Şu an Ankara’dayım ve askerlik hizmetimi tamamladım. Elektrik-elektronik, gömülü Linux, RTOS, kablosuz ağ veya donanım doğrulama rollerinde Türkiye genelinde taşınmaya ve tam zamanlı iş tekliflerine açığım.</p>
+        </div>
+
+        <div class="contact-actions">
+          <a href="mailto:frknizgi.work@gmail.com" class="btn btn-primary">
+            <svg class="icon icon-sm"><use href="#ic-mail"/></svg>
+            <span data-i18n="contact.sendEmail">E-posta Gönder</span>
+          </a>
+          <button type="button" class="btn btn-secondary" data-copy-email>
+            <svg class="icon icon-sm"><use href="#ic-copy"/></svg>
+            <span data-i18n="contact.copyEmail">E-postayı Kopyala</span>
+          </button>
+          <a href="https://www.linkedin.com/in/furkan-izgi" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+            <svg class="icon icon-sm"><use href="#ic-linkedin"/></svg>
+            <span>LinkedIn</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span data-i18n="footer.note">Furkan İzgi · Ankara, Türkiye · Askerlik: Tamamlandı · İş Tekliflerine Açık</span>
+      <div class="footer-links">
+        <a href="https://github.com/furkan-izgi" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/furkan-izgi" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="certificates.html" data-i18n="nav.certs">Sertifikalar</a>
+        <a href="#top" data-i18n="footer.backTop">Yukarı Dön</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div id="case-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="case-modal-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="case-modal-title" class="modal-title"></h2>
+        <button type="button" class="modal-close" data-i18n-aria="modal.close" aria-label="Kapat">
+          <svg class="icon"><use href="#ic-close"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="case-modal-tags" class="project-tags"></div>
+        <div>
+          <h3 class="modal-block-title" data-i18n="modal.problem">Problem</h3>
+          <p id="case-modal-problem" class="modal-copy"></p>
+        </div>
+        <div>
+          <h3 class="modal-block-title" data-i18n="modal.approach">Yaklaşım</h3>
+          <p id="case-modal-approach" class="modal-copy"></p>
+        </div>
+        <div>
+          <h3 class="modal-block-title" data-i18n="modal.verification">Doğrulama &amp; Kanıt</h3>
+          <ul id="case-modal-proof" class="modal-list"></ul>
+        </div>
+        <div class="modal-actions">
+          <a id="case-modal-github" class="btn btn-primary" target="_blank" rel="noopener noreferrer" hidden>
+            <svg class="icon icon-sm"><use href="#ic-github"/></svg>
+            <span data-i18n="modal.openGithub">GitHub’da Aç</span>
+          </a>
+          <span id="case-modal-confidential" class="modal-confidential" hidden>
+            <svg class="icon icon-sm"><use href="#ic-lock"/></svg>
+            <span data-i18n="modal.confidential">Kurum içi / gizli çalışma — açık kaynak kodu bulunmuyor.</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Wokwi Simulation Modal -->
+  <div id="wokwi-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="wokwi-modal-title">
+    <div class="modal-panel modal-panel-wide">
+      <div class="modal-head">
+        <h2 id="wokwi-modal-title" class="modal-title" data-i18n="wokwi.title">Canlı Wokwi STM32 Simülasyonu</h2>
+        <button type="button" class="modal-close" data-i18n-aria="modal.close" aria-label="Kapat">
+          <svg class="icon"><use href="#ic-close"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="wokwi-tabs" role="group" aria-label="Sensör seçimi">
+          <button type="button" class="filter-pill active" data-wokwi-chip="bmp280" aria-pressed="true">BMP280 (I2C · 0x76)</button>
+          <button type="button" class="filter-pill" data-wokwi-chip="mpu6050" aria-pressed="false">MPU6050 (I2C · 0x68)</button>
+          <button type="button" class="filter-pill" data-wokwi-chip="bh1750" aria-pressed="false">BH1750 (I2C · 0x23)</button>
+        </div>
+        <div class="wokwi-frame-wrap">
+          <iframe id="wokwi-iframe" title="Wokwi STM32 Simülasyonu" src="about:blank" loading="lazy" allow="clipboard-read; clipboard-write"></iframe>
+        </div>
+        <p class="wokwi-note" data-i18n="wokwi.note">Simülasyon tarayıcı içinde üçüncü taraf Wokwi ortamında çalışır. BMP280 ve BH1750 projeleri özel C/WASM çip modelleri içerir.</p>
+        <div class="modal-actions">
+          <a id="wokwi-ext-link" href="https://wokwi.com/projects/482415318448220161" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="modal.openWokwi">Yeni Sekmede Aç</span>
+            <svg class="icon icon-sm"><use href="#ic-arrow-up-right"/></svg>
+          </a>
+          <a id="wokwi-repo-link" href="https://github.com/furkan-izgi/BMP280_STM32_Driver" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+            <svg class="icon icon-sm"><use href="#ic-github"/></svg>
+            <span data-i18n="modal.openGithub">GitHub’da Aç</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="fi-toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
